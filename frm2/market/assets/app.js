@@ -147,12 +147,6 @@
       '<h1>市场风险——学习路线图</h1>' +
       '<p class="hero-desc"><strong>科目定位与考试权重：</strong>《市场风险计量与管理》是 FRM Part II 五大核心科目之首（对应 Book 1），在二级考试全部 80 道单选题中占权重约 <strong>20%</strong>（约 16 题），覆盖全部 18 个 Reading（R1 至 R18）。本科目承接一级 VaR 与衍生品定价基础，面向投行交易台、市场风险管理部门与监管资本合规实务，系统升级至极端尾部风险、模型全生命周期验证、多资产相关性与 Copula、固定收益无套利期限结构模型以及《交易账簿基本审查》（FRTB）。因知识点逻辑严密、计算套路清晰，是二级考试中得分确定性最高、最适合打牢基本盘的板块。</p>' +
       '<p class="hero-desc"><strong>四大模块脉络与命题特点：</strong>Part 1（R1-3）从 VaR/ES 计量与 Q-Q 图出发，拓展至时间/波动率/相关性加权历史模拟及极值理论（GEV/POT）；Part 2（R4-7）聚焦失败率与 Kupiec 超限回测、巴塞尔红黄绿区、固定收益 VaR 映射、BHC 模型验证与概率积分变换（PIT）；Part 3（R8-13）深入相关性风险与互换/双币种期权、均值复归实证规律、高斯 Copula、回归与反向回归对冲、无套利利率二叉树及詹森不等式凸性分解；Part 4（R14-18）落地于单/多因子期限结构模型（Model 1-3、Ho-Lee、Vasicek、CIR、对数正态、Gauss+）、波动率微笑/假笑/皱眉与 FRTB 监管新规。考试风格兼顾<strong>定量与定性</strong>：定量题高频考查正态/对数正态 VaR 与 ES 切片、POT 参数、二项分布回测检验、三种固收映射与回归对冲、二叉树期权定价、Vasicek/Gauss+ 预测与半衰期、隐含波动率插值；定性题重点辨析模型假设、误设图形、危机案例与 FRTB 双轨资本边界。</p>' +
-      '<div class="hero-stats">' +
-      '<span class="stat-pill">二级考试权重：约 20%（约 16 / 80 题）</span>' +
-      '<span class="stat-pill">考纲范围：4 大模块 · 18 个 Reading（R1-R18）</span>' +
-      '<span class="stat-pill">命题重心：风险计量模型 + 验证对冲 + FRTB</span>' +
-      '<span class="stat-pill">本站自测题库：共 ' + (mqTotal + qtTotal) + ' 道章节练习</span>' +
-      '</div>' +
       '</div>' +
 
       '<section class="overview-section">' +
