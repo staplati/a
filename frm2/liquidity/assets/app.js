@@ -147,12 +147,6 @@
       '<h1>流动性风险——学习路线图</h1>' +
       '<p class="hero-desc"><strong>科目定位与考试权重：</strong>《流动性与资金风险计量及管理》是 GARP 自 2020 年起在 FRM Part II 中单列的五大核心科目之一（对应 Book 4），在二级考试全部 80 道单选题中占权重约 <strong>15%</strong>（约 12 题），覆盖全部 19 个 Reading（R66 至 R84）。2007-2009 全球金融危机以及 2023 年硅谷银行事件反复证明：即便资本充足、资产账面大于负债，一旦短期融资冻结或遭遇集中挤兑，流动性枯竭同样可以迅速击穿一家金融机构。本科目紧扣商业银行司库（Treasury）、资产负债管理（ALM）以及巴塞尔 III 监管实务，是二级中实务关联度极高、最容易通过体系化理解拉开分差的板块。</p>' +
       '<p class="hero-desc"><strong>四大模块脉络与命题特点：</strong>Part 1（R66-70）夯实交易与融资流动性、杠杆效应、EWI 早期预警、证券期限策略与净流动性头寸框架；Part 2（R71-76）聚焦日间流动性监控、现金流期限结构（TSECCF/TSLe/TSAA）、交易商银行挤兑传导、压力测试报告与应急融资计划（CFP）；Part 3（R77-80）深入存款边际定价、非存款融资与 WACC、回购机制与特殊利差以及流动性转移定价（LTP）；Part 4（R81-84）拓展至全球美元短缺与央行互换网络、抛补利率平价（CIP）与跨货币基差、利率敏感/久期缺口以及非流动性资产回报偏差。考试风格兼顾<strong>定性与定量</strong>：定性题重点考查风险传导机制、三道防线治理、监管准则与经典危机案例；定量题高频聚焦清算成本与 LVaR、LCR/NSFR、净流动性与资金结构法、存款 MCR 与 WACC、回购结算价与特殊利差、LTP 或有费用、CIP 远期点数及 IS/久期缺口计算。</p>' +
-      '<div class="hero-stats">' +
-      '<span class="stat-pill">二级考试权重：约 15%（约 12 / 80 题）</span>' +
-      '<span class="stat-pill">考纲范围：4 大模块 · 19 个 Reading（R66-R84）</span>' +
-      '<span class="stat-pill">命题重心：定性机制治理 + 定量公式实务</span>' +
-      '<span class="stat-pill">本站自测题库：共 ' + (mqTotal + qtTotal) + ' 道章节练习</span>' +
-      '</div>' +
       '</div>' +
 
       '<section class="overview-section">' +

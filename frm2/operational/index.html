@@ -26,6 +26,7 @@
   <script defer src="assets/simulators/sim_part3.js"></script>
   <script defer src="assets/simulators/sim_part4.js"></script>
   <script defer src="assets/app.js"></script>
+  <script defer src="assets/ai_assistant.js"></script>
 </head>
 <body>
   <div class="app-shell">
@@ -42,11 +43,12 @@
         <button class="pill-btn" id="roadmapBtn" type="button">学习路线图</button>
         <button class="pill-btn" id="formulasBtn" type="button">全书公式</button>
         <button class="pill-btn" id="glossaryBtn" type="button">术语对照</button>
+        <button class="pill-btn ai-topbar-btn" id="aiDrawerBtn" type="button">AI 助手</button>
       </div>
     </header>
 
     <div class="workspace">
-      <aside class="sidebar" id="sidebar">
+      <aside class="sidebar collapsed" id="sidebar">
         <nav class="sidebar-nav" id="sidebarNav"></nav>
       </aside>
 
@@ -54,5 +56,6 @@
     </div>
   </div>
   <div id="modalRoot"></div>
+  <div id="aiDrawerRoot"></div>
 </body>
 </html>

@@ -139,51 +139,16 @@
     });
   }
 
-  function renderOverviewSvg() {
-    var cols = [
-      { p: 1, label: "第一篇 治理与核心框架", sub: "Reading 42 - 48", x: 18, c: "#4F46E5", bg: "#EEF2FF" },
-      { p: 2, label: "第二篇 网安、反洗钱与外包", sub: "Reading 49 - 55", x: 256, c: "#0D9488", bg: "#F0FDFA" },
-      { p: 3, label: "第三篇 模型、压测与 RAROC", sub: "Reading 56 - 61", x: 494, c: "#D97706", bg: "#FFFBEB" },
-      { p: 4, label: "第四篇 巴塞尔 I/II/III/SMA", sub: "Reading 62 - 65", x: 732, c: "#9333EA", bg: "#F5F3FF" }
-    ];
-    var svg = '<svg viewBox="0 0 970 390" class="overview-svg" role="img" aria-label="FRM 操作风险全书知识架构图">';
-    svg += '<defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#94A3B8"/></marker></defs>';
-    [238, 476, 714].forEach(function (ax) {
-      svg += '<line x1="' + ax + '" y1="38" x2="' + (ax + 16) + '" y2="38" stroke="#94A3B8" stroke-width="2" marker-end="url(#arr)"/>';
-    });
-
-    cols.forEach(function (col) {
-      svg += '<rect x="' + col.x + '" y="14" width="220" height="48" rx="10" fill="' + col.bg + '" stroke="' + col.c + '" stroke-width="2"/>';
-      svg += '<text x="' + (col.x + 110) + '" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="' + col.c + '">' + col.label + '</text>';
-      svg += '<text x="' + (col.x + 110) + '" y="52" text-anchor="middle" font-size="11" fill="#475569">' + col.sub + '</text>';
-
-      var list = chapters.filter(function (ch) { return ch.part === col.p; });
-      list.forEach(function (ch, idx) {
-        var ny = 76 + idx * 43;
-        var title = ch.titleZh.replace(/^R\d+\s*/, "");
-        if (title.length > 10) title = title.slice(0, 10) + "..";
-        var qn = getChapterQuestions(ch.id).length;
-        svg += '<g class="svg-node" data-jump="' + ch.id + '" style="cursor:pointer">';
-        svg += '<rect x="' + (col.x + 4) + '" y="' + ny + '" width="212" height="35" rx="8" fill="#FFFFFF" stroke="' + col.c + '" stroke-opacity="0.55" stroke-width="1.4"/>';
-        svg += '<text x="' + (col.x + 14) + '" y="' + (ny + 22) + '" font-size="11.5" font-weight="800" fill="' + col.c + '">R' + ch.id + '</text>';
-        svg += '<text x="' + (col.x + 44) + '" y="' + (ny + 22) + '" font-size="11" font-weight="600" fill="#1E293B">' + escHtml(title) + '</text>';
-        svg += '<text x="' + (col.x + 206) + '" y="' + (ny + 22) + '" text-anchor="end" font-size="10" fill="#64748B">' + qn + '题</text>';
-        svg += '</g>';
-      });
-    });
-    svg += '</svg>';
-    return svg;
-  }
-
   function renderOverview() {
     var main = document.getElementById("mainContent");
 
     main.innerHTML =
       '<div class="overview-wrap">' +
       '<div class="overview-hero">' +
-      '<div class="hero-kicker">FRM Part II Book 3 · 操作风险与弹性（Operational Risk and Resilience）</div>' +
+      '<div class="hero-kicker">FRM Part II · Book 3 · Operational Risk and Resilience</div>' +
       '<h1>操作风险——学习路线图</h1>' +
-      '<p class="hero-desc" style="margin-bottom:0">本模块是 FRM 二级考试的核心组成部分（占比约 20%），聚焦金融机构在人员、内部流程、信息系统与外部冲击下面临的非金融类损失风险及业务连续保障能力。内容自操作风险治理架构与“三道防线”、识别分类（RCSA、故障树、LDA 复合建模）、经营弹性与冲击容忍度出发，深入网络安全与 Equifax/USAA/Capital One/伦敦鲸等经典合规科技判例、模型风险管理与宏观压力测试、RAROC 与经济资本归因，最终落脚于《巴塞尔协议 I/II/III》资本堆栈、流动性比率（LCR/NSFR）及操作风险标准化计量法（SMA）。</p>' +
+      '<p class="hero-desc"><strong>科目定位与考试权重：</strong>《操作风险与弹性》（Operational Risk and Resilience）是 GARP FRM Part II 的五大核心科目之一（对应 Book 3），在二级考试全部 80 道单选题中占权重约 <strong>20%</strong>（约 16 题），涵盖 R42 至 R65 共 24 个 Reading。与市场风险、信用风险不同，操作风险源于不完善或失效的内部流程、人员、信息系统及外部事件，往往具有低频高损、显著肥尾且难以用常规金融衍生品直接对冲的特征；2008 年金融危机、“伦敦鲸”、Equifax 数据泄露以及近年云外包中断与反洗钱巨额罚单反复印证，操作失控与韧性不足足以在短时间内击穿银行资本与声誉，本科目是二级中知识覆盖最广、案例最密集且串联巴塞尔监管资本体系的核心板块。</p>' +
+      '<p class="hero-desc" style="margin-bottom:0"><strong>四大模块脉络与命题特点：</strong>Part 1（R42-48）奠定操作风险治理、“三道防线”、风险识别分类（RCSA、故障树分析与 LDA 损失分布法）、风险报告与经营弹性（冲击容忍度与关键业务映射）框架；Part 2（R49-55）围绕网络安全治理与 Equifax/USAA/Capital One 判例、反洗钱与反恐融资合规（AML/CFT）、金融犯罪执法及第三方/云服务外包风险展开；Part 3（R56-61）深入模型风险管理（SR 11-7 与伦敦鲸/骑士资本/巴克莱案例）、宏观审慎压力测试（SCAP/CCAR/EBA）、RAROC 风险调整绩效评估、经济资本配置及 AI/机器学习风险；Part 4（R62-65）系统梳理《巴塞尔协议 I/II/III》资本监管演进、三大支柱、市场/信用/流动性监管比率（MRC、SVaR、CCB、LCR、NSFR）以及 2017 年巴塞尔 III 最终版改革与操作风险标准化计量法（SMA）。考试风格呈现<strong>定性为主、定量关键拉分</strong>的格局：定性题重点考查治理职责边界、监管原则与经典合规/网安/模型事故复盘；定量题高频聚焦故障树概率、LDA 复合损失、RAROC 与 ARAROC 门槛比较、Basel I 互换 CEM 与 Vasicek IRB、资本缓冲与杠杆率/NSFR、72.5% 输出下限及 SMA（BI/BIC/ILM）累进计算。</p>' +
       '</div>' +
 
       '<section class="overview-section">' +
@@ -194,17 +159,13 @@
       '<div class="track-card" style="border-top-color:#9333EA"><h3>路线 C：考前冲刺与监管案件速览</h3><p>串联全书高频记忆对比与实务判例：三道防线职责（R43）、Equifax/USAA/Capital One/瑞银-德银-摩根大通/伦敦鲸-骑士-巴克莱案例（R50/52/54/55/57）、SCAP/CCAR/EBA 与情景一致性（R58）及 2017 巴塞尔 III 最终版改革（R64-65）。</p></div>' +
       '</div>' +
       '</section>' +
-
-      '<section class="overview-section">' +
-      '<h2>全书知识体系与路线地图（点击任意 Reading 进入精讲）</h2>' +
-      '<div class="svg-map-card">' + renderOverviewSvg() + '</div>' +
-      '</section>' +
       '</div>';
 
     main.querySelectorAll("[data-jump]").forEach(function (el) {
       el.onclick = function () { navigate(Number(el.getAttribute("data-jump"))); };
     });
     window.renderFrmMath(main);
+    if (window.FRM_AI && window.FRM_AI.enhance) window.FRM_AI.enhance(main);
   }
 
   function renderQuizTable(tbl) {
@@ -241,7 +202,7 @@
     var cards = qs.map(function (q, idx) {
       var userChoice = state.quizAnswers[q.uid];
       var isDone = userChoice !== undefined;
-      var h = '<div class="quiz-card" id="qcard_' + escHtml(q.uid) + '">' +
+      var h = '<div class="quiz-card" id="qcard_' + escHtml(q.uid) + '" data-qid="' + escHtml(q.uid) + '">' +
         '<div class="quiz-source-tag">考点 · ' + escHtml(q.subtopic) + '</div>';
       if (q.context) {
         h += '<div class="quiz-context-box">' + fmtParagraphs(q.context) + '</div>';
@@ -278,7 +239,6 @@
     var idx = chapters.findIndex(function (c) { return c.id === ch.id; });
     var prev = idx > 0 ? chapters[idx - 1] : null;
     var next = idx < chapters.length - 1 ? chapters[idx + 1] : null;
-    var qs = getChapterQuestions(ch.id);
 
     var losHtml = (ch.los || []).map(function (lo) {
       return '<div class="lo-item"><span class="lo-id">' + escHtml(lo.id) + '</span><span>' + escHtml(lo.textZh) + '</span></div>';
@@ -296,7 +256,7 @@
         '<div class="causal-detail">' + fmtRich(st.detail) + '</div></div></div>';
     }).join("");
 
-    var secHtml = (ch.sections || []).map(function (sec) {
+    var secHtml = (ch.sections || []).map(function (sec, si) {
       var kp = (sec.keyPoints || []).map(function (p) { return '<li>' + fmtRich(p) + '</li>'; }).join("");
       var ex = sec.example ? (
         '<div class="example-box"><div class="example-title">实战例题 · ' + escHtml(sec.example.title) + '</div>' +
@@ -318,7 +278,7 @@
         '</div>'
       ) : "";
 
-      return '<article class="section-card">' +
+      return '<article class="section-card" data-sec-idx="' + si + '">' +
         '<div class="section-hdr"><span class="sec-num">' + escHtml(sec.num) + '</span><div><h3>' + escHtml(sec.titleZh) + '</h3><div class="sec-en">' + escHtml(sec.titleEn) + '</div></div></div>' +
         '<div class="sec-body">' + fmtParagraphs(sec.summary) + '</div>' +
         (kp ? '<div class="kp-box"><b>考纲关键点提炼</b><ul>' + kp + '</ul></div>' : '') +
@@ -327,8 +287,8 @@
         '</article>';
     }).join("");
 
-    var eqHtml = (ch.equations || []).map(function (eq) {
-      return '<div class="eq-card"><div class="eq-name">' + escHtml(eq.name) + '</div>' +
+    var eqHtml = (ch.equations || []).map(function (eq, ei) {
+      return '<div class="eq-card" data-ch-id="' + ch.id + '" data-eq-idx="' + ei + '"><div class="eq-name">' + escHtml(eq.name) + '</div>' +
         '<div class="eq-math">' + renderDisplayMath(eq.latex) + '</div>' +
         '<div class="eq-meaning">' + escHtml(eq.meaning) + '</div></div>';
     }).join("");
@@ -352,7 +312,7 @@
     main.innerHTML =
       '<div class="chapter-wrap part-' + ch.part + '">' +
       '<header class="ch-hero">' +
-      '<div class="ch-meta-row"><span class="ch-part-pill">' + escHtml(ch.partName) + '</span><span class="ch-qcount-pill">自测题 ' + qs.length + ' 道</span></div>' +
+      '<div class="ch-meta-row"><span class="ch-part-pill">' + escHtml(ch.partName) + '</span></div>' +
       '<h1>' + escHtml(ch.titleZh) + '</h1>' +
       '<div class="ch-en-sub">' + escHtml(ch.titleEn) + '</div>' +
       '<div class="big-idea-card"><b>核心主线</b><p>' + fmtRich(ch.bigIdea) + '</p></div>' +
@@ -391,7 +351,8 @@
     });
 
     main.querySelectorAll(".pdf-fig-card").forEach(function (card) {
-      card.onclick = function () {
+      card.onclick = function (e) {
+        if (e && e.target && e.target.closest && e.target.closest(".ai-ask-btn")) return;
         openFigureModal(card.dataset.figsrc, card.dataset.figtitle, card.dataset.figcap);
       };
     });
@@ -407,6 +368,7 @@
 
     bindQuizEvents(ch);
     window.renderFrmMath(main);
+    if (window.FRM_AI && window.FRM_AI.enhance) window.FRM_AI.enhance(main);
   }
 
   function bindQuizEvents(ch) {
@@ -435,6 +397,7 @@
         if (card) card.scrollIntoView({ block: "nearest" });
       };
     });
+    if (window.FRM_AI && window.FRM_AI.enhance) window.FRM_AI.enhance(qm);
   }
 
   function openModal(title, bodyHtml, onReady) {
@@ -450,6 +413,7 @@
     document.getElementById("modalBg").onclick = function (e) { if (e.target.id === "modalBg") closeModal(); };
     if (onReady) onReady(root);
     window.renderFrmMath(root);
+    if (window.FRM_AI && window.FRM_AI.enhance) window.FRM_AI.enhance(root);
   }
 
   function closeModal() {
@@ -467,8 +431,8 @@
     var body = chapters.map(function (c) {
       if (!c.equations || !c.equations.length) return "";
       return '<div style="margin-bottom:18px"><div style="font-weight:800;color:' + partColor(c.part) + ';margin-bottom:8px">' + escHtml(c.titleZh) + '</div>' +
-        c.equations.map(function (eq) {
-          return '<div class="eq-card" style="margin-bottom:8px"><div class="eq-name">' + escHtml(eq.name) + '</div>' +
+        c.equations.map(function (eq, ei) {
+          return '<div class="eq-card" data-ch-id="' + c.id + '" data-eq-idx="' + ei + '" style="margin-bottom:8px"><div class="eq-name">' + escHtml(eq.name) + '</div>' +
             '<div class="eq-math">' + renderDisplayMath(eq.latex) + '</div>' +
             '<div class="eq-meaning">' + escHtml(eq.meaning) + '</div></div>';
         }).join("") + '</div>';
@@ -538,6 +502,31 @@
       if (e.key === "Escape") closeModal();
     });
   }
+
+  window.FRM_APP = {
+    getCurrentChapter: function () {
+      return typeof state.view === "number" ? (getChapter(state.view) || null) : null;
+    },
+    getQuizAnswers: function () {
+      return state.quizAnswers;
+    },
+    getQuestionByUid: function (uid) {
+      for (var i = 0; i < chapters.length; i++) {
+        var c = chapters[i];
+        var mqs = moduleQuizzes[c.id] || [];
+        for (var j = 0; j < mqs.length; j++) {
+          if (mqs[j].uid === uid) return { chapter: c, question: mqs[j] };
+        }
+        var qbs = allQuestions[c.id] || [];
+        for (var k = 0; k < qbs.length; k++) {
+          if (qbs[k].uid === uid) return { chapter: c, question: qbs[k] };
+        }
+      }
+      return null;
+    },
+    openModal: openModal,
+    closeModal: closeModal
+  };
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);
