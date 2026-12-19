@@ -1,21 +1,14 @@
 {
   "ignore": [
-    "drafts/",
-    "temp/test.html"
+    "whatignore/",
+    "whatignore/a.html"
   ],
   "overrides": {
-    "tools/calc.html": {
-      "title": "复利计算器",
-      "desc": "支持按月定投与通胀折现",
-      "category": "常用工具"
+    "whatignore/a.html": {
+      "title": "",
+      "url": "",
+      "desc": ""
     }
   },
-  "extraLinks": [
-    {
-      "title": "GitHub 仓库源码",
-      "url": "https://github.com/你的用户名/你的仓库名",
-      "desc": "查看源文件与提交记录",
-      "category": "常用链接"
-    }
-  ]
+  "extraLinks": []
 }

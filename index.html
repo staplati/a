@@ -3,150 +3,271 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>页面导航主页</title>
+  <title>AI的流水线快餐</title>
   <style>
     :root {
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
+      --bg: #fafafa;
+      --surface: rgba(255, 255, 255, 0.82);
+      --surface-hover: rgba(255, 255, 255, 0.95);
+      --text: #111827;
+      --text-secondary: #4b5563;
+      --text-tertiary: #6b7280;
+      --border: rgba(255, 255, 255, 0.65);
+      --border-subtle: rgba(17, 24, 39, 0.08);
       --accent: #2563eb;
-      --accent-soft: #eff6ff;
-      --border: #e2e8f0;
     }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0f172a;
-        --card: #1e293b;
-        --text: #f1f5f9;
-        --muted: #94a3b8;
-        --accent: #60a5fa;
-        --accent-soft: #1e3a5f;
-        --border: #334155;
-      }
+
+    * {
+      box-sizing: border-box;
     }
-    * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      padding: 2rem 1rem 4rem;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      padding: 3.5rem 1.5rem 5rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
+      -webkit-font-smoothing: antialiased;
       line-height: 1.5;
     }
-    .container { max-width: 960px; margin: 0 auto; }
+
+    /* 背景壁紙雙層淡入淡出 */
+    .bg-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .bg-img.visible {
+      opacity: 1;
+    }
+
+    /* 輕微亮色柔光遮罩，保持整體明亮簡約 */
+    .bg-scrim {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: rgba(250, 250, 250, 0.24);
+      pointer-events: none;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
     header {
+      margin-bottom: 1.75rem;
+      padding: 1rem 1.35rem;
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 1rem;
-      margin-bottom: 1.25rem;
-    }
-    h1 { margin: 0; font-size: 1.6rem; }
-    .meta { font-size: 0.85rem; color: var(--muted); margin-top: 0.2rem; }
-    input[type="search"] {
-      width: 100%;
-      max-width: 320px;
-      padding: 0.6rem 0.9rem;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--card);
-      color: var(--text);
-      font-size: 0.95rem;
-      outline: none;
+      border-radius: 14px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
     }
-    input[type="search"]:focus { border-color: var(--accent); }
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-      margin-bottom: 1.5rem;
-    }
-    .chip {
-      padding: 0.35rem 0.8rem;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      background: var(--card);
-      color: var(--muted);
-      font-size: 0.85rem;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .chip.active, .chip:hover {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-    .group {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.1rem 1.3rem;
-      margin-bottom: 1rem;
-    }
-    .group-title {
-      font-size: 0.95rem;
+
+    h1 {
+      margin: 0;
+      font-size: 1.35rem;
       font-weight: 600;
-      color: var(--muted);
-      margin: 0 0 0.8rem;
-      padding-bottom: 0.45rem;
-      border-bottom: 1px solid var(--border);
+      letter-spacing: -0.02em;
     }
+
+    .bg-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.9rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      font-family: inherit;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .bg-btn:hover:not(:disabled) {
+      background: #ffffff;
+      color: var(--accent);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    }
+
+    .bg-btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .bg-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-      gap: 0.75rem;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
     }
+
     .card {
       display: flex;
       flex-direction: column;
-      padding: 0.8rem 1rem;
+      padding: 1.25rem 1.35rem;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 14px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
       text-decoration: none;
-      color: var(--text);
-      transition: border-color 0.15s, transform 0.15s;
+      color: inherit;
+      transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     }
+
     .card:hover {
-      border-color: var(--accent);
+      background: var(--surface-hover);
       transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.09);
     }
-    .card-title { font-weight: 600; color: var(--text); }
-    .card:hover .card-title { color: var(--accent); }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: var(--text);
+      transition: color 0.2s ease;
+    }
+
+    .card:hover .card-title {
+      color: var(--accent);
+    }
+
+    .card-arrow {
+      flex-shrink: 0;
+      font-size: 0.9rem;
+      color: var(--text-tertiary);
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .card:hover .card-arrow {
+      color: var(--accent);
+      transform: translate(2px, -1px);
+    }
+
     .card-desc {
-      font-size: 0.83rem;
-      color: var(--muted);
-      margin-top: 0.3rem;
+      margin-top: 0.45rem;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
+
     .card-path {
-      font-size: 0.75rem;
-      color: var(--muted);
       margin-top: auto;
-      padding-top: 0.45rem;
-      opacity: 0.8;
+      padding-top: 0.9rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.74rem;
+      color: var(--text-tertiary);
       word-break: break-all;
     }
-    .status { text-align: center; color: var(--muted); padding: 3rem 1rem; }
+
+    .status {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3rem 1.5rem;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 14px;
+    }
+
+    @media (max-width: 520px) {
+      body {
+        padding: 2rem 1rem 3.5rem;
+      }
+    }
   </style>
 </head>
 <body>
+  <div class="bg-wrap" aria-hidden="true">
+    <img id="bgA" class="bg-img" alt="" />
+    <img id="bgB" class="bg-img" alt="" />
+  </div>
+  <div class="bg-scrim" aria-hidden="true"></div>
+
   <div class="container">
     <header>
-      <div>
-        <h1>页面导航</h1>
-        <div class="meta" id="metaInfo">正在加载索引...</div>
-      </div>
-      <input type="search" id="searchInput" placeholder="搜索标题、简介或路径..." />
+      <h1>AI的流水线快餐</h1>
+      <button type="button" class="bg-btn" id="switchBgBtn">⟳</button>
     </header>
-
-    <nav class="chips" id="categoryBar"></nav>
-    <main id="app"></main>
+    <main id="app" class="grid"></main>
   </div>
 
   <script>
-    let allPages = [];
-    let activeCategory = "全部";
+    const bgLayers = [document.getElementById("bgA"), document.getElementById("bgB")];
+    const switchBgBtn = document.getElementById("switchBgBtn");
+    let activeLayer = 0;
+    let isLoadingBg = false;
+
+    function loadRandomWallpaper() {
+      if (isLoadingBg) return;
+      isLoadingBg = true;
+      switchBgBtn.disabled = true;
+      switchBgBtn.textContent = "...";
+
+      const nextLayer = 1 - activeLayer;
+      const nextImg = bgLayers[nextLayer];
+      const currImg = bgLayers[activeLayer];
+
+      // 帶時間戳與隨機數防止快取，每次都能拿到新圖
+      const url = `https://picsum.photos/1920/1080?random=${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+
+      nextImg.onload = () => {
+        nextImg.classList.add("visible");
+        currImg.classList.remove("visible");
+        activeLayer = nextLayer;
+        isLoadingBg = false;
+        switchBgBtn.disabled = false;
+        switchBgBtn.textContent = "⟳";
+      };
+
+      nextImg.onerror = () => {
+        isLoadingBg = false;
+        switchBgBtn.disabled = false;
+        switchBgBtn.textContent = "⟳";
+      };
+
+      nextImg.src = url;
+    }
 
     function escapeHtml(str) {
       return String(str)
@@ -162,97 +283,50 @@
       return "./" + item.path.split("/").map(encodeURIComponent).join("/");
     }
 
-    function renderCategories() {
-      const categories = ["全部", ...new Set(allPages.map((p) => p.category))];
-      const bar = document.getElementById("categoryBar");
-      bar.innerHTML = categories
-        .map(
-          (cat) => `
-          <button class="chip ${cat === activeCategory ? "active" : ""}" data-cat="${escapeHtml(cat)}">
-            ${escapeHtml(cat)}
-          </button>`
-        )
-        .join("");
-
-      bar.querySelectorAll(".chip").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          activeCategory = btn.dataset.cat;
-          renderCategories();
-          renderPages();
-        });
-      });
-    }
-
-    function renderPages() {
+    function render(pages) {
       const app = document.getElementById("app");
-      const keyword = document.getElementById("searchInput").value.trim().toLowerCase();
-
-      const filtered = allPages.filter((p) => {
-        const matchCat = activeCategory === "全部" || p.category === activeCategory;
-        const matchQuery =
-          !keyword ||
-          p.title.toLowerCase().includes(keyword) ||
-          p.desc.toLowerCase().includes(keyword) ||
-          p.path.toLowerCase().includes(keyword) ||
-          p.category.toLowerCase().includes(keyword);
-        return matchCat && matchQuery;
-      });
-
-      if (!filtered.length) {
-        app.innerHTML = `<div class="status">没有找到匹配的页面</div>`;
+      if (!pages.length) {
+        app.innerHTML = `<div class="status">暂无页面</div>`;
         return;
       }
 
-      const groups = filtered.reduce((acc, item) => {
-        (acc[item.category] = acc[item.category] || []).push(item);
-        return acc;
-      }, {});
-
-      app.innerHTML = Object.entries(groups)
-        .map(
-          ([cat, items]) => `
-          <section class="group">
-            <h2 class="group-title">${escapeHtml(cat)} (${items.length})</h2>
-            <div class="grid">
-              ${items
-                .map((item) => {
-                  const target = item.external ? 'target="_blank" rel="noopener noreferrer"' : "";
-                  const badge = item.external ? " ↗" : "";
-                  return `
-                    <a class="card" href="${escapeHtml(formatHref(item))}" ${target}>
-                      <div class="card-title">${escapeHtml(item.title)}${badge}</div>
-                      ${item.desc ? `<div class="card-desc">${escapeHtml(item.desc)}</div>` : ""}
-                      <div class="card-path">${escapeHtml(item.path)}</div>
-                    </a>`;
-                })
-                .join("")}
-            </div>
-          </section>`
-        )
+      app.innerHTML = pages
+        .map((item) => {
+          const target = item.external ? 'target="_blank" rel="noopener noreferrer"' : "";
+          const arrow = item.external ? "↗" : "→";
+          return `
+            <a class="card" href="${escapeHtml(formatHref(item))}" ${target}>
+              <div class="card-header">
+                <div class="card-title">${escapeHtml(item.title)}</div>
+                <span class="card-arrow" aria-hidden="true">${arrow}</span>
+              </div>
+              ${item.desc ? `<div class="card-desc">${escapeHtml(item.desc)}</div>` : ""}
+              <div class="card-path">${escapeHtml(item.path)}</div>
+            </a>`;
+        })
         .join("");
     }
 
     async function init() {
       const app = document.getElementById("app");
-      const metaInfo = document.getElementById("metaInfo");
       try {
         const res = await fetch("./pages.json", { cache: "no-cache" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
-        allPages = data.pages || [];
-        const updated = data.generatedAt
-          ? new Date(data.generatedAt).toLocaleString("zh-CN")
-          : "";
-        metaInfo.textContent = `共 ${allPages.length} 个页面${updated ? ` · 更新于 ${updated}` : ""}`;
-        renderCategories();
-        renderPages();
+
+        const pages = (data.pages || []).sort((a, b) =>
+          Number(Boolean(a.external)) - Number(Boolean(b.external)) ||
+          a.title.localeCompare(b.title, "zh-CN")
+        );
+
+        render(pages);
       } catch (err) {
-        metaInfo.textContent = "索引未就绪";
-        app.innerHTML = `<div class="status">无法加载 pages.json（本地预览请先运行 <code>node .github/scripts/generate-pages.mjs</code>，线上请确认 GitHub Actions 已部署成功）。</div>`;
+        app.innerHTML = `<div class="status">无法读取 pages.json，请确认 GitHub Actions 已部署完成。</div>`;
       }
     }
 
-    document.getElementById("searchInput").addEventListener("input", renderPages);
+    switchBgBtn.addEventListener("click", loadRandomWallpaper);
+    loadRandomWallpaper();
     init();
   </script>
 </body>
