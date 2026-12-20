@@ -1,34 +1,53 @@
 (function () {
   "use strict";
 
-  const STORAGE_KEY = "intl_econ_zh_tw_state_v1";
+  const STORAGE_KEY = "macro_zh_cn_state_v2";
+  const LEGACY_KEY = "macro_zh_tw_state_v1";
 
   const PARTS = [
-    { id: 1, name: "第一篇：國際貿易理論", sub: "Ch. 1–8", cls: "p1" },
-    { id: 2, name: "第二篇：國際貿易政策", sub: "Ch. 9–12", cls: "p2" },
-    { id: 3, name: "第三篇：匯率與開放總體經濟學", sub: "Ch. 13–18", cls: "p3" },
-    { id: 4, name: "第四篇：國際總體經濟政策", sub: "Ch. 19–22", cls: "p4" },
+    { id: 1, name: "第一篇：导论与宏观衡量", sub: "Ch. 1–2", cls: "p1" },
+    { id: 2, name: "第二篇：长期经济增长", sub: "Ch. 3–8", cls: "p2" },
+    { id: 3, name: "第三篇：短期波动与政策", sub: "Ch. 9–15", cls: "p3" },
+    { id: 4, name: "第四篇：微观基础、政府与开放经济", sub: "Ch. 16–21", cls: "p4" },
   ];
 
+  function migrateLegacyAnswers(raw) {
+    const out = {};
+    if (!raw || typeof raw !== "object") return out;
+    Object.keys(raw).forEach((k) => {
+      if (/^ch\d+_q\d+$/.test(k)) {
+        out[k] = raw[k];
+      } else {
+        const m = /^(\d+)-(\d+)$/.exec(k);
+        if (m) out[`ch${m[1]}_q${Number(m[2]) + 1}`] = raw[k];
+      }
+    });
+    return out;
+  }
+
   function loadState() {
-    const defaultSidebar = typeof window !== "undefined" ? window.innerWidth > 960 : true;
+    let quizAnswers = {};
+    let activeView = "overview";
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        return {
-          quizAnswers: parsed.quizAnswers || {},
-          script: parsed.script === "hans" ? "hans" : "hant",
-          activeView: parsed.activeView || "overview",
-          sidebarOpen: typeof parsed.sidebarOpen === "boolean" ? parsed.sidebarOpen : defaultSidebar,
-        };
+        quizAnswers = migrateLegacyAnswers(parsed.quizAnswers);
+        activeView = parsed.activeView || "overview";
+      } else {
+        const legacyRaw = localStorage.getItem(LEGACY_KEY);
+        if (legacyRaw) {
+          const legacy = JSON.parse(legacyRaw);
+          quizAnswers = migrateLegacyAnswers(legacy.quizAnswers);
+          activeView = legacy.activeView || "overview";
+        }
       }
     } catch (_) {}
+    // Sidebar always starts collapsed by default on every load
     return {
-      quizAnswers: {},
-      script: "hant",
-      activeView: "overview",
-      sidebarOpen: defaultSidebar,
+      quizAnswers,
+      activeView,
+      sidebarOpen: false,
     };
   }
 
@@ -38,48 +57,8 @@
   let glossaryQuery = "";
   let glossaryPartFilter = 0;
 
-  function tStr(str) {
-    if (state.script === "hans" && typeof window.toSimplifiedZh === "function") {
-      return window.toSimplifiedZh(str);
-    }
-    return str;
-  }
-
-  window.applyChineseScript = function (root) {
-    if (!root || state.script !== "hans" || typeof window.toSimplifiedZh !== "function") return;
-    const conv = window.toSimplifiedZh;
-    const skipTags = new Set(["SCRIPT", "STYLE"]);
-    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
-      acceptNode(node) {
-        const parent = node.parentElement;
-        if (!parent) return NodeFilter.FILTER_REJECT;
-        if (skipTags.has(parent.tagName)) return NodeFilter.FILTER_REJECT;
-        if (parent.closest(".katex, .katex-mathml, [data-no-t2s]")) return NodeFilter.FILTER_REJECT;
-        return NodeFilter.FILTER_ACCEPT;
-      },
-    });
-    const textNodes = [];
-    let cur;
-    while ((cur = walker.nextNode())) textNodes.push(cur);
-    for (let i = 0; i < textNodes.length; i++) {
-      const n = textNodes[i];
-      if (/[\u4e00-\u9fff]/.test(n.nodeValue)) {
-        n.nodeValue = conv(n.nodeValue);
-      }
-    }
-    root.querySelectorAll("[placeholder], [title], [aria-label]").forEach((el) => {
-      if (el.closest("[data-no-t2s]")) return;
-      ["placeholder", "title", "aria-label"].forEach((attr) => {
-        const v = el.getAttribute(attr);
-        if (v && /[\u4e00-\u9fff]/.test(v)) el.setAttribute(attr, conv(v));
-      });
-    });
-  };
-
-  window.renderIntlMath = function (el) {
-    if (!el) return;
-    window.applyChineseScript(el);
-    if (typeof window.renderMathInElement !== "function") return;
+  window.renderMacroMath = function (el) {
+    if (!el || typeof window.renderMathInElement !== "function") return;
     try {
       window.renderMathInElement(el, {
         delimiters: [
@@ -92,7 +71,7 @@
   };
 
   function renderDisplayFormula(eq) {
-    const tex = eq && eq.latex ? tStr(eq.latex) : "";
+    const tex = eq && eq.latex ? eq.latex : "";
     if (tex && window.katex && typeof window.katex.renderToString === "function") {
       try {
         return window.katex.renderToString(tex, { displayMode: true, throwOnError: false });
@@ -102,12 +81,18 @@
   }
 
   function getFigureSrc(figId) {
-    return (window.INTL_FIGURES || {})[figId] || "";
+    return (window.MACRO_FIGURES || {})[figId] || "";
   }
 
   function saveState() {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({
+          quizAnswers: state.quizAnswers,
+          activeView: state.activeView,
+        })
+      );
     } catch (_) {}
   }
 
@@ -119,27 +104,33 @@
       .replace(/"/g, "&quot;");
   }
 
-  function formatParagraphs(text) {
-    return String(text || "")
-      .split(/\n{2,}/)
-      .map((p) => p.trim())
-      .filter(Boolean)
-      .map((p) => `<p>${escHtml(p)}</p>`)
-      .join("");
-  }
-
   function getChapters() {
-    return (window.INTL_CHAPTERS || []).slice().sort((a, b) => a.id - b.id);
+    return (window.MACRO_CHAPTERS || []).slice().sort((a, b) => a.id - b.id);
   }
 
   function getChapter(id) {
     return getChapters().find((c) => c.id === Number(id));
   }
 
-  function applyBodyAndLang() {
-    const html = document.documentElement;
-    html.lang = state.script === "hans" ? "zh-Hans" : "zh-Hant";
-    document.title = tStr("國際經濟學");
+  function getQuestionByUid(uid) {
+    const m = /^ch(\d+)_q(\d+)$/.exec(String(uid || ""));
+    if (!m) return null;
+    const ch = getChapter(Number(m[1]));
+    const q = ch && ch.quiz ? ch.quiz[Number(m[2]) - 1] : null;
+    if (!ch || !q) return null;
+    return { chapter: ch, question: q };
+  }
+
+  // Expose helper hooks for assets/ai_assistant.js
+  window.MACRO_APP = {
+    getCurrentChapter: () => (state.activeView === "overview" ? null : getChapter(state.activeView)),
+    getQuizAnswers: () => state.quizAnswers,
+    getQuestionByUid,
+  };
+
+  function applyThemeAndBody() {
+    document.documentElement.lang = "zh-Hans";
+    document.title = "宏观经济学";
 
     document.body.classList.remove("part-1", "part-2", "part-3", "part-4");
     if (state.activeView !== "overview") {
@@ -162,20 +153,20 @@
     return `
       <header class="topbar">
         <div class="topbar-left">
-          <button class="icon-btn" id="btn-toggle-sidebar" title="切換章節目錄">☰ 目錄</button>
+          <button class="icon-btn" id="btn-toggle-sidebar" title="切换章节目录">☰ 目录</button>
           <button class="brand-btn" id="btn-brand">
-            <span class="brand-mark">IE</span>
+            <span class="brand-mark">M</span>
             <span>
-              <span class="brand-title">國際經濟學</span>
-              <span class="brand-sub">Krugman · Obstfeld · Melitz</span>
+              <span class="brand-title">宏观经济学</span>
+              <span class="brand-sub">Charles I. Jones · 全 21 章互动精解</span>
             </span>
           </button>
         </div>
         <div class="topbar-actions">
-          <button class="pill-btn ${isOv ? "active" : ""}" id="btn-overview">🗺️ 全局地圖</button>
-          <button class="pill-btn" id="btn-formulas">📐 公式總表</button>
-          <button class="pill-btn" id="btn-glossary">📖 詞彙表</button>
-          <button class="icon-btn" id="btn-script" data-no-t2s="1" title="切換繁體／簡體中文">${state.script === "hans" ? "🌐 简 → 繁" : "🌐 繁 → 简"}</button>
+          <button class="pill-btn ${isOv ? "active" : ""}" id="btn-overview">🗺️ 全局地图</button>
+          <button class="pill-btn" id="btn-formulas">📐 公式总表</button>
+          <button class="pill-btn" id="btn-glossary">📖 词汇表</button>
+          <button class="pill-btn ai-topbar-btn" id="aiDrawerBtn" type="button" title="打开 AI 学习助手">AI 助手</button>
         </div>
       </header>
     `;
@@ -215,125 +206,93 @@
     `;
   }
 
-  function renderOverviewSvg(chapters) {
-    const colColors = { 1: "#4F46E5", 2: "#0D9488", 3: "#D97706", 4: "#9333EA" };
-    const partBoxes = [
-      { id: 1, x: 20, y: 20, w: 430, h: 226, title: "第一篇：國際貿易理論（Ch. 1–8）", sub: "引力模型・李嘉圖・特定要素・H-O・規模經濟" },
-      { id: 2, x: 20, y: 274, w: 430, h: 148, title: "第二篇：國際貿易政策（Ch. 9–12）", sub: "關稅與配額・政治經濟・幼稚工業・策略性貿易" },
-      { id: 3, x: 500, y: 20, w: 440, h: 188, title: "第三篇：匯率與開放總體經濟學（Ch. 13–18）", sub: "國際收支・利率平價・PPP・DD-AA・固定匯率" },
-      { id: 4, x: 500, y: 236, w: 440, h: 186, title: "第四篇：國際總體經濟政策（Ch. 19–22）", sub: "貨幣體系・金融全球化・最適通貨區・新興市場" },
-    ];
-
-    let nodesSvg = "";
-    partBoxes.forEach((pb) => {
-      const col = colColors[pb.id];
-      const chs = chapters.filter((c) => c.part === pb.id);
-      nodesSvg += `
-        <g>
-          <rect x="${pb.x}" y="${pb.y}" width="${pb.w}" height="${pb.h}" rx="14"
-            fill="var(--surface)" stroke="${col}" stroke-width="2" />
-          <rect x="${pb.x}" y="${pb.y}" width="${pb.w}" height="46" rx="14"
-            fill="${col}" fill-opacity="0.14" />
-          <text x="${pb.x + 14}" y="${pb.y + 21}" font-size="13" font-weight="800" fill="${col}">${escHtml(pb.title)}</text>
-          <text x="${pb.x + 14}" y="${pb.y + 38}" font-size="10.5" fill="var(--ink-muted)">${escHtml(pb.sub)}</text>
-      `;
-      chs.forEach((c, idx) => {
-        const colsCount = 2;
-        const colIdx = idx % colsCount;
-        const rowIdx = Math.floor(idx / colsCount);
-        const btnW = (pb.w - 36) / 2;
-        const bx = pb.x + 14 + colIdx * (btnW + 8);
-        const by = pb.y + 58 + rowIdx * 40;
-        const shortTitle = c.titleZh.length > 12 ? c.titleZh.slice(0, 12) + "…" : c.titleZh;
-        nodesSvg += `
-          <g class="svg-ch-node" data-ch="${c.id}" style="cursor:pointer">
-            <rect x="${bx}" y="${by}" width="${btnW}" height="32" rx="7"
-              fill="var(--surface-alt)" fill-opacity="1"
-              stroke="var(--border-strong)" stroke-width="1.2" />
-            <text x="${bx + 9}" y="${by + 20}" font-size="11.5" font-weight="700" fill="var(--ink)">
-              ${c.id}. ${escHtml(shortTitle)}
-            </text>
-          </g>
-        `;
-      });
-      nodesSvg += `</g>`;
-    });
-
-    return `
-      <svg viewBox="0 0 960 442" style="width:100%;height:auto;display:block" aria-label="國際經濟學知識架構圖">
-        <defs>
-          <marker id="arrowHead" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
-            <path d="M0,0 L8,4 L0,8 Z" fill="var(--ink-subtle)" />
-          </marker>
-        </defs>
-        <path d="M235,246 L235,274" fill="none" stroke="var(--ink-subtle)" stroke-width="2" marker-end="url(#arrowHead)" />
-        <path d="M450,115 C475,115 475,115 500,115" fill="none" stroke="var(--ink-subtle)" stroke-width="2" marker-end="url(#arrowHead)" />
-        <path d="M720,208 L720,236" fill="none" stroke="var(--ink-subtle)" stroke-width="2" marker-end="url(#arrowHead)" />
-        <path d="M450,348 C475,348 475,328 500,328" fill="none" stroke="var(--ink-subtle)" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrowHead)" />
-        ${nodesSvg}
-      </svg>
-    `;
-  }
-
   function renderOverview() {
-    const chapters = getChapters();
-    const partsCards = PARTS.map((p) => {
-      const chs = chapters.filter((c) => c.part === p.id);
-      const btns = chs
-        .map(
-          (c) => `
-            <button class="mini-ch-btn" data-ch="${c.id}">
-              <span><strong>Ch.${c.id}</strong> ${escHtml(c.titleZh)}</span>
-              <span style="color:var(--ink-subtle);font-weight:700">→</span>
-            </button>
-          `
-        )
-        .join("");
-      return `
-        <div class="part-overview-card ${p.cls}">
-          <h3>${escHtml(p.name)}</h3>
-          <div class="mini-ch-list">${btns}</div>
-        </div>
-      `;
-    }).join("");
-
     return `
-      <div class="container">
-        <div class="hero-banner">
-          <div class="hero-badge">📚 繁／簡雙語互動式學習指南 · 全 22 章結構化精解</div>
-          <h1>系統掌握《國際經濟學》：從比較利益貿易到全球貨幣金融</h1>
-          <p>
-            本指南依據 Krugman、Obstfeld 與 Melitz《International Economics: Theory and Policy (12/e)》全 22 章編排，整合原書圖表擷取、KaTeX 數學推導、白話直覺比喻與互動式模擬實驗室。可依照下方學習路徑循序掌握，或直接點擊知識地圖中的任意章節切入。
+      <div class="overview-wrap">
+        <section class="overview-hero">
+          <div class="hero-kicker">CHARLES I. JONES · MACROECONOMICS (6th Edition)</div>
+          <h1>宏观经济学——学习路线图</h1>
+          <p class="hero-desc">
+            宏观经济学研究的是整个国民经济的运行规律与长期命运：为什么有些国家在短短几十年内实现了十倍以上的财富跃升，而另一些国家却长期陷入停滞？为什么在短期内经济会突然跌入衰退、失业率飙升，又该如何理解通货膨胀、汇率剧变与央行加息降息的连锁传导？它把亿万家庭、企业与政府的互动压缩为一套清晰可推演的“总量语言”，帮助我们在纷繁的财经数据与新闻噪声背后，看清真正的因果机制。
           </p>
-        </div>
+          <p class="hero-desc">
+            本指南基于 Charles I. Jones 经典教材《Macroeconomics》（第 1–21 章）构建，完整遵循原书极具现代感的双支柱分析框架：先用 <strong>国民经济核算</strong> 建立观测坐标系，再深入 <strong>长期供给侧</strong>（生产函数 → 索洛资本积累 → 罗默思想与内生增长 → 劳动市场与长期通胀）刻画潜在产出的增长引擎，接着进入 <strong>短期波动与政策</strong>（IS–MP–菲利普斯曲线–AS/AD → 金融危机、零利率下限与现代 DSGE 前沿）拆解周期调控，最后回归 <strong>微观基础、财政可持续与开放经济</strong>（消费、投资、政府债务、国际贸易与汇率平价）。每一章均配备因果传导链、可调参数的动态模拟器、原书高清图解、核心公式、常见误区破解及 AI 一键精讲。
+          </p>
+        </section>
 
-        <div class="paths-grid">
-          <button class="path-card" data-ch="1">
-            <h3>🧭 路徑一：從零系統學習</h3>
-            <p>依照教材完整脈絡，從國際經濟雙支柱與引力模型起步，貫通貿易理論、貿易政策與開放總體經濟。</p>
-            <span class="path-tag">從第 1 章開始 →</span>
-          </button>
-          <button class="path-card" data-ch="3">
-            <h3>🚢 路徑二：國際貿易與關稅博弈</h3>
-            <p>深入李嘉圖、特定要素、赫克歇爾－歐林與規模經濟模型，剖析關稅福利損益與貿易戰賽局。</p>
-            <span class="path-tag">直奔第 3–12 章 →</span>
-          </button>
-          <button class="path-card" data-ch="13">
-            <h3>💱 路徑三：匯率、央行干預與金融危機</h3>
-            <p>掌握國際收支、未拋補利率平價、購買力平價、DD–AA 短期均衡、不可能三角與歐元區整合。</p>
-            <span class="path-tag">直奔第 13–22 章 →</span>
-          </button>
-        </div>
+        <section class="overview-section">
+          <h2>详细学习路径规划</h2>
+          <p class="overview-section-sub">点击左上角「☰ 目录」可随时跳转任意章节；也可依据你的基础与目标，按以下四条结构化学习路径循序推进。</p>
+          <div class="roadmap-tracks">
+            <div class="track-card t1">
+              <div class="track-badge">路线 A · 零基础全景通关</div>
+              <h3>全书系统学习路线（Ch. 1 → Ch. 21）</h3>
+              <p>严格遵循 Jones 教材由浅入深的逻辑递进，分四个阶段完成宏观经济学完整知识体系的搭建：</p>
+              <ol class="track-steps">
+                <li><strong>阶段一｜衡量与视角（Ch. 1–2）</strong>：理解 GDP 三种核算方法、名义与实际分离、价格指数与宏观变量关系，建立“看数据”的基本功。</li>
+                <li><strong>阶段二｜长期增长引擎（Ch. 3–8）</strong>：拆解跨国收入差距的根本来源，逐层掌握生产函数、索洛稳态收敛、罗默非竞争性思想、自然失业率与货币数量论。</li>
+                <li><strong>阶段三｜短期周期与央行（Ch. 9–15）</strong>：建立短期 IS–MP–菲利普斯曲线–AS/AD 统一模型，理解经济冲击、通胀预期、2008 年大衰退、零利率下限与现代 DSGE。</li>
+                <li><strong>阶段四｜微观基础与全球体系（Ch. 16–21）</strong>：用欧拉方程与资本使用成本夯实消费投资理论，打通政府债务、李嘉图等价、经常账户与汇率利率平价。</li>
+              </ol>
+              <div class="track-actions">
+                <button class="track-jump-btn" type="button" data-ch="1">从第 1 章出发 →</button>
+                <button class="track-jump-btn secondary" type="button" data-ch="2">Ch. 2 GDP 衡量</button>
+              </div>
+            </div>
 
-        <div class="map-card">
-          <h2>🗺️ 全書知識架構關聯圖（點擊章節方塊可直接跳轉）</h2>
-          <p class="sub">左側為個體層面的「國際貿易理論與政策（Ch. 1–12）」，右側為總體層面的「匯率與國際貨幣金融（Ch. 13–22）」。</p>
-          ${renderOverviewSvg(chapters)}
-        </div>
+            <div class="track-card t2">
+              <div class="track-badge">路线 B · 国家财富与增长</div>
+              <h3>长期经济增长专题（Ch. 3 → Ch. 8）</h3>
+              <p>聚焦“决定一国百年生活水平的力量”，适合希望透彻理解生产力革命、人口红利、AI 与长期通胀的读者：</p>
+              <ol class="track-steps">
+                <li><strong>事实与工具（Ch. 3–4）</strong>：从 70 法则与全球“大分流”切入，掌握柯布–道格拉斯生产函数、发展会计与 TFP 残差测算。</li>
+                <li><strong>资本积累极限（Ch. 5）</strong>：精通索洛增长模型核心方程 \\(s f(k) = (d+n)k\\)，分辨“水平效应”与“增长率效应”及资本黄金律。</li>
+                <li><strong>思想与创新引擎（Ch. 6）</strong>：理解罗默模型中“思想的非竞争性”为何能突破边际报酬递减，产生规模递增与持续人均增长。</li>
+                <li><strong>要素与名义锚（Ch. 7–8）</strong>：分析劳动力供给、摩擦/结构性失业，以及货币增速如何通过费雪效应锚定长期通胀率。</li>
+              </ol>
+              <div class="track-actions">
+                <button class="track-jump-btn" type="button" data-ch="3">从第 3 章出发 →</button>
+                <button class="track-jump-btn secondary" type="button" data-ch="5">Ch. 5 索洛模型</button>
+                <button class="track-jump-btn secondary" type="button" data-ch="6">Ch. 6 罗默模型</button>
+              </div>
+            </div>
 
-        <div class="parts-overview-grid">
-          ${partsCards}
-        </div>
+            <div class="track-card t3">
+              <div class="track-badge">路线 C · 宏观政策与新闻解读</div>
+              <h3>经济周期、央行与金融危机（Ch. 9 → Ch. 15）</h3>
+              <p>直击“为什么会衰退、央行怎么救市、滞胀为何棘手”，适合想快速读懂美联储/央行议息会议与周期博弈的读者：</p>
+              <ol class="track-steps">
+                <li><strong>周期与奥肯定律（Ch. 9–10）</strong>：区分潜在产出与短期产出缺口，掌握经济波动的典型特征与就业联动规律。</li>
+                <li><strong>核心政策三件套（Ch. 11–13）</strong>：先学 IS 曲线刻画实际利率与需求，再结合 MP 规则与菲利普斯曲线，最终合成 AS/AD 动态均衡分析。</li>
+                <li><strong>危机与非常规工具（Ch. 14）</strong>：复盘 2008 年全球金融危机与新冠冲击，理解金融摩擦、零利率下限（ZLB）与量化宽松（QE）的边界。</li>
+                <li><strong>现代宏观前沿（Ch. 15）</strong>：了解动态随机一般均衡（DSGE）模型如何将理性预期、粘性价格与政策承诺纳入统一框架。</li>
+              </ol>
+              <div class="track-actions">
+                <button class="track-jump-btn" type="button" data-ch="9">从第 9 章出发 →</button>
+                <button class="track-jump-btn secondary" type="button" data-ch="11">Ch. 11 IS 曲线</button>
+                <button class="track-jump-btn secondary" type="button" data-ch="13">Ch. 13 AS/AD</button>
+                <button class="track-jump-btn secondary" type="button" data-ch="14">Ch. 14 金融危机</button>
+              </div>
+            </div>
+
+            <div class="track-card t4">
+              <div class="track-badge">路线 D · 进阶专题与全球视野</div>
+              <h3>微观基础、财政债务与开放经济（Ch. 16 → Ch. 21）</h3>
+              <p>打通“个体跨期决策—政府赤字—跨境资本流动”，适合希望进阶掌握资产定价逻辑、财政风险与国际金融的读者：</p>
+              <ol class="track-steps">
+                <li><strong>消费与投资决策（Ch. 16–17）</strong>：掌握持久收入假说、欧拉消费平滑、借贷约束，以及资本边际产出与使用成本决定的企业投资与股价折现。</li>
+                <li><strong>政府与债务边界（Ch. 18）</strong>：拆解跨期预算约束、赤字货币化风险、李嘉图等价成立前提以及养老金与长期财政可持续性。</li>
+                <li><strong>贸易、汇率与不可能三角（Ch. 19–20）</strong>：串联储蓄–投资缺口与贸易差额、购买力平价（PPP）、非抛补利率平价（UIP）及货币政策三元悖论。</li>
+                <li><strong>融会贯通与前沿展望（Ch. 21）</strong>：整合全书 20 章模型视角，反思当代宏观面临的气候、老龄化、低利率与全球化新挑战。</li>
+              </ol>
+              <div class="track-actions">
+                <button class="track-jump-btn" type="button" data-ch="16">从第 16 章出发 →</button>
+                <button class="track-jump-btn secondary" type="button" data-ch="18">Ch. 18 政府债务</button>
+                <button class="track-jump-btn secondary" type="button" data-ch="20">Ch. 20 汇率与国际金融</button>
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
     `;
   }
@@ -353,7 +312,7 @@
         const arrow = i < arr.length - 1 ? `<div class="causal-arrow">→</div>` : "";
         return `
           <div class="causal-step">
-            <div class="causal-step-num">步驟 ${i + 1}</div>
+            <div class="causal-step-num">步骤 ${i + 1}</div>
             <div class="causal-step-title">${escHtml(item.step)}</div>
             <div class="causal-step-detail">${escHtml(item.detail)}</div>
           </div>
@@ -362,21 +321,22 @@
       })
       .join("");
 
+    // Always-expanded section cards (no accordion collapse)
     const sectionsHtml = (ch.sections || [])
       .map((sec, i) => {
         const pts = (sec.keyPoints || []).map((pt) => `<li>${escHtml(pt)}</li>`).join("");
         const analogy = sec.analogy
-          ? `<div class="analogy-box"><strong>💡 白話比喻：</strong>${escHtml(sec.analogy)}</div>`
+          ? `<div class="analogy-box"><b>💡 白话比喻</b><p>${escHtml(sec.analogy)}</p></div>`
           : "";
         const figs = (sec.figures || [])
           .map((fig) => {
             const src = getFigureSrc(fig.id);
             if (!src) return "";
             return `
-              <figure class="pdf-figure-card" data-fig-id="${escHtml(fig.id)}" data-fig-num="${escHtml(fig.figNum)}" data-fig-title="${escHtml(fig.titleZh)}" data-fig-cap="${escHtml(fig.captionZh)}" tabindex="0" role="button" aria-label="放大檢視原書圖示">
+              <figure class="pdf-figure-card" data-fig-id="${escHtml(fig.id)}" data-fig-num="${escHtml(fig.figNum)}" data-fig-title="${escHtml(fig.titleZh)}" data-fig-cap="${escHtml(fig.captionZh)}" tabindex="0" role="button" aria-label="放大查看原书图示">
                 <div class="pdf-fig-head">
-                  <span class="pdf-fig-badge">📊 原書圖示 · ${escHtml(fig.figNum)}</span>
-                  <span class="pdf-fig-zoom">🔍 點擊放大</span>
+                  <span class="pdf-fig-badge">📊 原书图示 · ${escHtml(fig.figNum)}</span>
+                  <span class="pdf-fig-zoom">🔍 点击放大</span>
                 </div>
                 <div class="pdf-fig-title">${escHtml(fig.titleZh)}</div>
                 <div class="pdf-fig-img-wrap"><img src="${src}" alt="${escHtml(fig.figNum + " " + fig.titleZh)}" loading="lazy" /></div>
@@ -386,40 +346,35 @@
           })
           .join("");
         return `
-          <div class="sec-card ${i === 0 ? "open" : ""}" data-sec-idx="${i}">
-            <button class="sec-trigger" type="button">
-              <span class="sec-title-wrap">
-                <span class="sec-num">${escHtml(sec.num)}</span>
-                <span class="sec-zh">${escHtml(sec.titleZh)}</span>
-                <span class="sec-en">${escHtml(sec.titleEn)}</span>
-              </span>
-              <span class="sec-chevron">▼</span>
-            </button>
+          <article class="section-card" data-sec-idx="${i}">
+            <div class="section-hdr">
+              <span class="sec-num">${escHtml(sec.num)}</span>
+              <div>
+                <h3>${escHtml(sec.titleZh)}</h3>
+                <div class="sec-en">${escHtml(sec.titleEn)}</div>
+              </div>
+            </div>
             <div class="sec-body">
-              ${formatParagraphs(sec.summary)}
-              ${pts ? `<ul class="sec-points">${pts}</ul>` : ""}
+              <p>${escHtml(sec.summary)}</p>
+              ${pts ? `<div class="kp-box"><b>核心要点</b><ul class="sec-points">${pts}</ul></div>` : ""}
               ${analogy}
               ${figs ? `<div class="sec-figures-grid">${figs}</div>` : ""}
             </div>
-          </div>
+          </article>
         `;
       })
       .join("");
 
     const allChFigs = [];
-    const seenFigIds = new Set();
     (ch.sections || []).forEach((sec) => {
       (sec.figures || []).forEach((fig) => {
-        if (getFigureSrc(fig.id) && !seenFigIds.has(fig.id)) {
-          seenFigIds.add(fig.id);
-          allChFigs.push({ ...fig, secNum: sec.num });
-        }
+        if (getFigureSrc(fig.id)) allChFigs.push({ ...fig, secNum: sec.num });
       });
     });
 
     const figGalleryHtml = allChFigs.length
       ? `<section class="section-block">
-          <h2 class="block-heading">🖼️ 本章原書圖示精選 <span class="sub-hint">擷取自原書 PDF，點擊可放大對照（共 ${allChFigs.length} 幅）</span></h2>
+          <h2 class="block-heading">🖼️ 本章原书图示精选 <span class="sub-hint">截取自原书 PDF，点击可放大对照（共 ${allChFigs.length} 幅）</span></h2>
           <div class="fig-gallery-grid">
             ${allChFigs
               .map(
@@ -440,12 +395,12 @@
       : "";
 
     const eqHtml = (ch.equations || [])
-      .map((eq) => {
+      .map((eq, eqIdx) => {
         const vars = (eq.variables || [])
           .map((v) => `<div class="eq-var"><span class="eq-var-sym">${escHtml(v.sym)}</span><span>${escHtml(v.desc)}</span></div>`)
           .join("");
         return `
-          <div class="eq-card">
+          <div class="eq-card" data-ch-id="${ch.id}" data-eq-idx="${eqIdx}">
             <div class="eq-name">${escHtml(eq.name)}</div>
             <div class="eq-formula">${renderDisplayFormula(eq)}</div>
             <div class="eq-meaning">${escHtml(eq.meaning)}</div>
@@ -469,33 +424,22 @@
     const termsHtml = (ch.terms || [])
       .map(
         (t, i) => `
-          <div class="term-card" data-term-idx="${i}" tabindex="0" role="button" aria-label="翻轉詞彙卡">
+          <div class="term-card" data-term-idx="${i}" tabindex="0" role="button" aria-label="翻转词汇卡">
             <div class="term-front">
               <div class="term-zh">${escHtml(t.zh)}</div>
               <div class="term-en">${escHtml(t.en)}</div>
             </div>
             <div class="term-def" style="display:none">${escHtml(t.def)}</div>
-            <div class="term-hint">點擊查看定義 ↻</div>
+            <div class="term-hint">点击查看定义 ↻</div>
           </div>
         `
       )
       .join("");
 
-    const quizList = ch.quiz || [];
-    let answeredCount = 0;
-    let correctCount = 0;
-    quizList.forEach((q, qIdx) => {
-      const picked = state.quizAnswers[`${ch.id}-${qIdx}`];
-      if (picked !== undefined) {
-        answeredCount++;
-        if (picked === q.answer) correctCount++;
-      }
-    });
-
-    const quizHtml = quizList
+    const quizHtml = (ch.quiz || [])
       .map((q, qIdx) => {
-        const key = `${ch.id}-${qIdx}`;
-        const picked = state.quizAnswers[key];
+        const qid = `ch${ch.id}_q${qIdx + 1}`;
+        const picked = state.quizAnswers[qid];
         const answered = picked !== undefined;
         const opts = (q.options || [])
           .map((opt, oIdx) => {
@@ -508,19 +452,20 @@
           })
           .join("");
         return `
-          <div class="quiz-card" data-quiz-card="${qIdx}">
+          <div class="quiz-card" data-quiz-card="${qIdx}" data-qid="${qid}">
+            <div class="quiz-source-tag"><span>第 ${ch.id} 章自测 · 第 ${qIdx + 1} 题</span></div>
             <div class="quiz-q">Q${qIdx + 1}. ${escHtml(q.q)}</div>
             <div class="quiz-opts">${opts}</div>
-            ${answered ? `<div class="quiz-exp"><strong>${picked === q.answer ? "答對了！" : "解析："}</strong>${escHtml(q.explanation)}</div>` : ""}
+            ${answered ? `<div class="quiz-exp"><strong>${picked === q.answer ? "答对了！" : "解析："}</strong>${escHtml(q.explanation)}</div>` : ""}
           </div>
         `;
       })
       .join("");
 
-    const sim = (window.INTL_SIMULATORS || {})[ch.id];
+    const sim = (window.MACRO_SIMULATORS || {})[ch.id];
 
     return `
-      <div class="container">
+      <div class="chapter-wrap">
         <div class="ch-header">
           <div class="ch-breadcrumb">
             <span class="part-chip">${escHtml(ch.partName)}</span>
@@ -534,20 +479,20 @@
         </div>
 
         <div class="big-idea-card">
-          <div class="big-idea-label">💡 本章核心洞見（THE BIG IDEA）</div>
+          <div class="big-idea-label">💡 本章核心洞见（THE BIG IDEA）</div>
           <p class="big-idea-text">${escHtml(ch.bigIdea)}</p>
           <div class="mind-nodes">${nodesHtml}</div>
         </div>
 
         <section class="section-block">
-          <h2 class="block-heading">🔗 核心因果傳導鏈 <span class="sub-hint">從經濟前提、機制推導到全球均衡</span></h2>
+          <h2 class="block-heading">🔗 核心因果传导链 <span class="sub-hint">从起因到宏观结果的逻辑脉络</span></h2>
           <div class="causal-chain">${causalHtml}</div>
         </section>
 
         ${
           sim
             ? `<section class="section-block">
-                <h2 class="block-heading">🎛️ 互動式視覺模擬實驗室 <span class="sub-hint">拖動參數滑桿，即時觀察貿易與匯率均衡變化</span></h2>
+                <h2 class="block-heading">🎛️ 互动式视觉模拟实验室 <span class="sub-hint">拖动参数滑块，观察经济变量如何联动</span></h2>
                 <div class="sim-panel">
                   <div class="sim-header">
                     <div>
@@ -563,8 +508,8 @@
 
         <section class="section-block">
           <h2 class="block-heading">
-            <span>📖 章節系統精講</span>
-            <button class="pill-btn" id="btn-toggle-all-secs" type="button">展開 / 收合全部小節</button>
+            📖 章节系统精讲
+            <span class="sub-hint">全小节展开精读 · 点击紫色星标可调用 AI 精讲</span>
           </h2>
           <div id="sections-list">${sectionsHtml}</div>
         </section>
@@ -574,7 +519,7 @@
         ${
           eqHtml
             ? `<section class="section-block">
-                <h2 class="block-heading">📐 核心公式與直覺解讀 <span class="sub-hint">對照原書符號體系</span></h2>
+                <h2 class="block-heading">📐 核心公式与直觉解读 <span class="sub-hint">对照原书符号体系 · 点击右上角星标可让 AI 拆解推导</span></h2>
                 <div class="eq-grid">${eqHtml}</div>
               </section>`
             : ""
@@ -583,25 +528,19 @@
         ${
           mythsHtml
             ? `<section class="section-block">
-                <h2 class="block-heading">🧠 常見迷思破解</h2>
+                <h2 class="block-heading">🧠 常见迷思破解</h2>
                 <div class="myth-grid">${mythsHtml}</div>
               </section>`
             : ""
         }
 
         <section class="section-block">
-          <h2 class="block-heading">🃏 核心名詞記憶卡 <span class="sub-hint">點擊卡片翻面查看白話定義</span></h2>
+          <h2 class="block-heading">🃏 核心名词记忆卡 <span class="sub-hint">点击卡片翻面查看白话定义</span></h2>
           <div class="terms-grid">${termsHtml}</div>
         </section>
 
         <section class="section-block">
-          <h2 class="block-heading">
-            <span>✅ 章節自我檢測（5 題選擇題）</span>
-            <span class="heading-actions">
-              ${answeredCount > 0 ? `<span class="quiz-score-badge">已答 ${answeredCount}/${quizList.length} · 答對 ${correctCount} 題</span>` : ""}
-              ${answeredCount > 0 ? `<button class="pill-btn" id="btn-reset-quiz" type="button">↻ 重置測驗</button>` : ""}
-            </span>
-          </h2>
+          <h2 class="block-heading">✅ 章节自我检测 <span class="sub-hint">点击每题右上角星标可查看 AI 完整解析</span></h2>
           <div>${quizHtml}</div>
         </section>
 
@@ -631,11 +570,6 @@
     if (!activeModal) return "";
     const chapters = getChapters();
 
-    const norm = (s) => {
-      const low = String(s || "").toLowerCase();
-      return typeof window.toSimplifiedZh === "function" ? window.toSimplifiedZh(low) : low;
-    };
-
     if (activeModal === "formulas") {
       const blocks = chapters
         .filter((c) => c.equations && c.equations.length)
@@ -648,8 +582,8 @@
             <div class="eq-grid">
               ${c.equations
                 .map(
-                  (eq) => `
-                <div class="eq-card">
+                  (eq, eqIdx) => `
+                <div class="eq-card" data-ch-id="${c.id}" data-eq-idx="${eqIdx}">
                   <div class="eq-name">${escHtml(eq.name)}</div>
                   <div class="eq-formula">${renderDisplayFormula(eq)}</div>
                   <div class="eq-meaning">${escHtml(eq.meaning)}</div>
@@ -667,8 +601,8 @@
         <div class="modal-backdrop" id="modal-backdrop">
           <div class="modal-box" style="max-width:920px">
             <div class="modal-head">
-              <h2>📐 全書核心公式總表</h2>
-              <button class="modal-close" id="btn-close-modal">關閉 (Esc)</button>
+              <h2>📐 全书核心公式总表</h2>
+              <button class="modal-close" id="btn-close-modal">关闭 (Esc)</button>
             </div>
             <div class="modal-body">${blocks}</div>
           </div>
@@ -677,16 +611,16 @@
     }
 
     if (activeModal === "glossary") {
-      const gq = norm(glossaryQuery.trim());
+      const gq = glossaryQuery.trim().toLowerCase();
       const rows = [];
       chapters.forEach((c) => {
         if (glossaryPartFilter && c.part !== glossaryPartFilter) return;
         (c.terms || []).forEach((t) => {
           if (
             !gq ||
-            norm(t.zh).includes(gq) ||
-            norm(t.en).includes(gq) ||
-            norm(t.def).includes(gq)
+            String(t.zh || "").toLowerCase().includes(gq) ||
+            String(t.en || "").toLowerCase().includes(gq) ||
+            String(t.def || "").toLowerCase().includes(gq)
           ) {
             rows.push({ chId: c.id, ...t });
           }
@@ -705,11 +639,11 @@
         <div class="modal-backdrop" id="modal-backdrop">
           <div class="modal-box" style="max-width:880px">
             <div class="modal-head">
-              <h2>📖 國際經濟雙語詞彙表（共 ${rows.length} 條）</h2>
-              <button class="modal-close" id="btn-close-modal">關閉 (Esc)</button>
+              <h2>📖 宏观经济中英词汇表（共 ${rows.length} 条）</h2>
+              <button class="modal-close" id="btn-close-modal">关闭 (Esc)</button>
             </div>
             <div class="modal-body">
-              <input class="search-input" id="glossary-input" type="text" placeholder="篩選中文或英文術語…" value="${escHtml(glossaryQuery)}" />
+              <input class="search-input" id="glossary-input" type="text" placeholder="筛选中文或英文术语…" value="${escHtml(glossaryQuery)}" />
               <div class="sim-presets">${partBtns}</div>
               <div style="display:grid;gap:8px">
                 ${rows
@@ -739,7 +673,7 @@
           <div class="modal-box lightbox-box" style="max-width:960px">
             <div class="modal-head">
               <h2>📊 ${escHtml(activeFigure.figNum)}：${escHtml(activeFigure.titleZh)}</h2>
-              <button class="modal-close" id="btn-close-modal">關閉 (Esc)</button>
+              <button class="modal-close" id="btn-close-modal">关闭 (Esc)</button>
             </div>
             <div class="modal-body">
               <div class="lightbox-img-wrap">
@@ -763,7 +697,6 @@
     if (btnSidebar) {
       btnSidebar.onclick = () => {
         state.sidebarOpen = !state.sidebarOpen;
-        saveState();
         document.getElementById("sidebar")?.classList.toggle("collapsed", !state.sidebarOpen);
       };
     }
@@ -778,10 +711,11 @@
       activeModal = "glossary";
       render();
     });
-    document.getElementById("btn-script")?.addEventListener("click", () => {
-      state.script = state.script === "hans" ? "hant" : "hans";
-      saveState();
-      render();
+    document.getElementById("aiDrawerBtn")?.addEventListener("click", () => {
+      if (window.MACRO_AI) {
+        if (window.MACRO_AI.isOpen && window.MACRO_AI.isOpen()) window.MACRO_AI.closeDrawer();
+        else window.MACRO_AI.openDrawer();
+      }
     });
 
     app.querySelectorAll("[data-ch]").forEach((el) => {
@@ -794,29 +728,6 @@
       });
     });
 
-    app.querySelectorAll(".sec-trigger").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        btn.closest(".sec-card")?.classList.toggle("open");
-      });
-    });
-
-    document.getElementById("btn-toggle-all-secs")?.addEventListener("click", () => {
-      const cards = Array.from(app.querySelectorAll(".sec-card"));
-      const anyClosed = cards.some((c) => !c.classList.contains("open"));
-      cards.forEach((c) => c.classList.toggle("open", anyClosed));
-    });
-
-    document.getElementById("btn-reset-quiz")?.addEventListener("click", () => {
-      const chId = Number(state.activeView);
-      const ch = getChapter(chId);
-      if (!ch || !ch.quiz) return;
-      ch.quiz.forEach((_, qIdx) => {
-        delete state.quizAnswers[`${chId}-${qIdx}`];
-      });
-      saveState();
-      render();
-    });
-
     app.querySelectorAll(".term-card").forEach((card) => {
       const flip = () => {
         const flipped = card.classList.toggle("flipped");
@@ -826,7 +737,7 @@
         if (front && def && hint) {
           front.style.display = flipped ? "none" : "block";
           def.style.display = flipped ? "block" : "none";
-          hint.textContent = tStr(flipped ? "點擊返回詞彙 ↺" : "點擊查看定義 ↻");
+          hint.textContent = flipped ? "点击返回词汇 ↺" : "点击查看定义 ↻";
         }
       };
       card.addEventListener("click", flip);
@@ -845,9 +756,26 @@
         const chId = Number(state.activeView);
         const ch = getChapter(chId);
         if (!ch || !ch.quiz || !ch.quiz[qIdx]) return;
-        state.quizAnswers[`${chId}-${qIdx}`] = oIdx;
+        const q = ch.quiz[qIdx];
+        const qid = `ch${chId}_q${qIdx + 1}`;
+        state.quizAnswers[qid] = oIdx;
         saveState();
-        render();
+
+        const card = btn.closest(".quiz-card");
+        if (!card) return;
+        card.querySelectorAll(".quiz-opt").forEach((optBtn, idx) => {
+          optBtn.disabled = true;
+          optBtn.classList.remove("correct", "wrong");
+          if (idx === q.answer) optBtn.classList.add("correct");
+          else if (idx === oIdx) optBtn.classList.add("wrong");
+        });
+        if (!card.querySelector(".quiz-exp")) {
+          const exp = document.createElement("div");
+          exp.className = "quiz-exp";
+          exp.innerHTML = `<strong>${oIdx === q.answer ? "答对了！" : "解析："}</strong>${escHtml(q.explanation)}`;
+          card.appendChild(exp);
+          window.renderMacroMath(exp);
+        }
       });
     });
 
@@ -871,6 +799,7 @@
       });
     });
 
+    // Modal handlers
     document.getElementById("btn-close-modal")?.addEventListener("click", () => {
       activeModal = null;
       render();
@@ -906,7 +835,7 @@
   }
 
   function render() {
-    applyBodyAndLang();
+    applyThemeAndBody();
     const app = document.getElementById("app");
     if (!app) return;
 
@@ -918,7 +847,7 @@
         ${renderTopbar()}
         <div class="workspace">
           ${renderSidebar()}
-          <main class="main-content">${mainHtml}</main>
+          <main class="main-content" id="mainContent">${mainHtml}</main>
         </div>
         ${renderModal()}
       </div>
@@ -926,14 +855,17 @@
 
     if (ch) {
       const mount = document.getElementById("sim-mount");
-      const sim = (window.INTL_SIMULATORS || {})[ch.id];
+      const sim = (window.MACRO_SIMULATORS || {})[ch.id];
       if (mount && sim && typeof sim.render === "function") {
         sim.render(mount);
       }
     }
 
     bindEvents();
-    window.renderIntlMath(app);
+    window.renderMacroMath(app);
+    if (window.MACRO_AI && typeof window.MACRO_AI.enhance === "function") {
+      window.MACRO_AI.enhance(app);
+    }
   }
 
   document.addEventListener("keydown", (e) => {

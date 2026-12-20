@@ -16,15 +16,15 @@
 
   // Ch. 16: Two-Period Consumption & Permanent Income Hypothesis
   window.MACRO_SIMULATORS[16] = {
-    title: "跨期消費平滑與恆常所得假說 (PIH) 模擬器",
-    subtitle: "比較「暫時性所得變動」與「永久性所得變動」對今日消費的衝擊，並測試「流動性/借貸限制」的影響",
+    title: "跨期消费平滑与恒常收入假说 (PIH) 模拟器",
+    subtitle: "比较「暂时性收入变动」与「永久性收入变动」对今日消费的冲击，并测试「流动性/借贷限制」的影响",
     render(el) {
       let y1 = 60, y2 = 100, R = 0.05, constrained = false;
       el.innerHTML = `
         <div class="sim-presets">
-          <button class="preset-btn active" data-p="base">基準年輕期 (未來收入高)</button>
-          <button class="preset-btn" data-p="temp">暫時性減稅 (+20 萬只限今年)</button>
-          <button class="preset-btn" data-p="perm">永久性加薪 (+20 萬今年與未來)</button>
+          <button class="preset-btn active" data-p="base">基准年轻期 (未来收入高)</button>
+          <button class="preset-btn" data-p="temp">暂时性减税 (+20 万只限今年)</button>
+          <button class="preset-btn" data-p="perm">永久性加薪 (+20 万今年与未来)</button>
         </div>
         <div class="sim-layout">
           <div>
@@ -32,10 +32,10 @@
             <div class="sim-kpis" id="sim16-kpis"></div>
           </div>
           <div class="sim-controls">
-            ${sliderHtml("s16-y1", "今日所得 \\(Y_{\\text{today}}\\) (萬元)", 30, 140, 5, y1, "")}
-            ${sliderHtml("s16-y2", "未來所得 \\(Y_{\\text{future}}\\) (萬元)", 30, 160, 5, y2, "")}
-            ${sliderHtml("s16-r", "實質利率 \\(R\\)", 0, 15, 1, 5, "%")}
-            <label class="toggle-chip"><input type="checkbox" id="s16-con"> 啟用借貸限制 (\\(c_{\\text{today}} \\le Y_{\\text{today}}\\))</label>
+            ${sliderHtml("s16-y1", "今日收入 \\(Y_{\\text{today}}\\) (万元)", 30, 140, 5, y1, "")}
+            ${sliderHtml("s16-y2", "未来收入 \\(Y_{\\text{future}}\\) (万元)", 30, 160, 5, y2, "")}
+            ${sliderHtml("s16-r", "实际利率 \\(R\\)", 0, 15, 1, 5, "%")}
+            <label class="toggle-chip"><input type="checkbox" id="s16-con"> 启用借贷限制 (\\(c_{\\text{today}} \\le Y_{\\text{today}}\\))</label>
             <div class="sim-insight" id="sim16-ins"></div>
           </div>
         </div>
@@ -45,8 +45,8 @@
         y2 = parseFloat(el.querySelector("#s16-y2").value);
         R = parseFloat(el.querySelector("#s16-r").value) / 100;
         constrained = el.querySelector("#s16-con").checked;
-        el.querySelector("#s16-y1-val").textContent = y1 + " 萬";
-        el.querySelector("#s16-y2-val").textContent = y2 + " 萬";
+        el.querySelector("#s16-y1-val").textContent = y1 + " 万";
+        el.querySelector("#s16-y2-val").textContent = y2 + " 万";
         el.querySelector("#s16-r-val").textContent = (R * 100).toFixed(0) + "%";
 
         const W_pv = y1 + y2 / (1 + R);
@@ -85,20 +85,20 @@
           ${constrained ? `<line x1="${sx(y1)}" y1="${sy(y2)}" x2="${sx(y1)}" y2="${sy(0)}" stroke="var(--bad)" stroke-width="2.5" stroke-dasharray="4 3" />` : ""}
           <polyline fill="none" stroke="var(--p2)" stroke-width="2.5" points="${icPts.join(" ")}" />
           <circle cx="${sx(y1)}" cy="${sy(y2)}" r="5" fill="var(--ink-subtle)" />
-          <text x="${sx(y1) + 8}" y="${sy(y2) - 6}" font-size="10.5" fill="var(--ink-muted)">稟賦 (${y1},${y2})</text>
+          <text x="${sx(y1) + 8}" y="${sy(y2) - 6}" font-size="10.5" fill="var(--ink-muted)">禀赋 (${y1},${y2})</text>
           <circle cx="${sx(c1)}" cy="${sy(c2)}" r="6.5" fill="var(--p4)" stroke="#fff" stroke-width="2" />
-          <text x="${sx(c1) + 8}" y="${sy(c2) + 14}" font-size="11" font-weight="800" fill="var(--p4)">最適消費 (${c1.toFixed(1)}, ${c2.toFixed(1)})</text>
-          <text x="${pad.l + pw / 2}" y="${H - 10}" text-anchor="middle" font-size="11" fill="var(--ink-muted)">今日消費 c_today (萬元)</text>
-          <text x="15" y="${pad.t + ph / 2}" transform="rotate(-90 15 ${pad.t + ph / 2})" text-anchor="middle" font-size="11" fill="var(--ink-muted)">未來消費 c_future (萬元)</text>
+          <text x="${sx(c1) + 8}" y="${sy(c2) + 14}" font-size="11" font-weight="800" fill="var(--p4)">最适消费 (${c1.toFixed(1)}, ${c2.toFixed(1)})</text>
+          <text x="${pad.l + pw / 2}" y="${H - 10}" text-anchor="middle" font-size="11" fill="var(--ink-muted)">今日消费 c_today (万元)</text>
+          <text x="15" y="${pad.t + ph / 2}" transform="rotate(-90 15 ${pad.t + ph / 2})" text-anchor="middle" font-size="11" fill="var(--ink-muted)">未来消费 c_future (万元)</text>
         `;
         el.querySelector("#sim16-kpis").innerHTML = `
-          <div class="kpi-card"><span class="kpi-label">終身財富現值 \\(W\\)</span><span class="kpi-num">${W_pv.toFixed(1)} 萬</span></div>
-          <div class="kpi-card"><span class="kpi-label">今日最適消費 \\(c_{\\text{today}}\\)</span><span class="kpi-num">${c1.toFixed(1)} 萬</span></div>
-          <div class="kpi-card"><span class="kpi-label">今日儲蓄 \\((Y_1 - c_1)\\)</span><span class="kpi-num">${saving >= 0 ? "+" : ""}${saving.toFixed(1)} 萬</span></div>
+          <div class="kpi-card"><span class="kpi-label">终身财富现值 \\(W\\)</span><span class="kpi-num">${W_pv.toFixed(1)} 万</span></div>
+          <div class="kpi-card"><span class="kpi-label">今日最适消费 \\(c_{\\text{today}}\\)</span><span class="kpi-num">${c1.toFixed(1)} 万</span></div>
+          <div class="kpi-card"><span class="kpi-label">今日储蓄 \\((Y_1 - c_1)\\)</span><span class="kpi-num">${saving >= 0 ? "+" : ""}${saving.toFixed(1)} 万</span></div>
         `;
         el.querySelector("#sim16-ins").innerHTML = hitLimit
-          ? `<strong style="color:var(--bad)">受限於借貸門檻！</strong>消費者原本想借錢來平滑消費（期望 \\(c_{\\text{today}} = ${(W_pv / (1 + 1 / (1 + R))).toFixed(1)}\\) 萬），但無法向未來借款，被迫把今日全部所得花光（\\(MPC = 1\\)），這也解釋了為何「暫時性紓困支票」在現實中對弱勢家計刺激效果遠高於純理論預測。`
-          : `<strong>消費平滑原則：</strong>理性家計根據終身財富現值 ${W_pv.toFixed(1)} 萬來規劃消費，使兩期消費平滑維持在 <strong>${c1.toFixed(1)} 萬</strong>。若為「暫時性加薪」，只有約一半會用於今日消費；若是「永久性加薪」，今日消費則幾乎等幅上升！`;
+          ? `<strong style="color:var(--bad)">受限于借贷门槛！</strong>消费者原本想借钱来平滑消费（期望 \\(c_{\\text{today}} = ${(W_pv / (1 + 1 / (1 + R))).toFixed(1)}\\) 万），但无法向未来借款，被迫把今日全部收入花光（\\(MPC = 1\\)），这也解释了为何「暂时性纾困支票」在现实中对弱势家庭刺激效果远高于纯理论预测。`
+          : `<strong>消费平滑原则：</strong>理性家庭根据终身财富现值 ${W_pv.toFixed(1)} 万来规划消费，使两期消费平滑维持在 <strong>${c1.toFixed(1)} 万</strong>。若为「暂时性加薪」，只有约一半会用于今日消费；若是「永久性加薪」，今日消费则几乎等幅上升！`;
         if (window.renderMacroMath) window.renderMacroMath(el);
       }
       el.querySelectorAll(".preset-btn").forEach((b) => {
@@ -121,8 +121,8 @@
 
   // Ch. 17: User Cost of Capital & Stock Valuation
   window.MACRO_SIMULATORS[17] = {
-    title: "投資決策 (MPK vs. 資本使用成本) 與股價估值實驗室",
-    subtitle: "觀察實質利率 \\(R\\) 與折舊率 \\(d\\) 如何決定企業最適資本存量 \\(K^*\\)，並透過高登成長模型 \\(P = D/(R-g)\\) 估算資產價值",
+    title: "投资决策 (MPK vs. 资本使用成本) 与股价估值实验室",
+    subtitle: "观察实际利率 \\(R\\) 与折旧率 \\(d\\) 如何决定企业最适资本存量 \\(K^*\\)，并通过高登增长模型 \\(P = D/(R-g)\\) 估算资产价值",
     render(el) {
       let R = 4.0, d = 8.0, A = 2.4, gDiv = 2.0;
       el.innerHTML = `
@@ -132,10 +132,10 @@
             <div class="sim-kpis" id="sim17-kpis"></div>
           </div>
           <div class="sim-controls">
-            ${sliderHtml("s17-r", "實質利率 \\((R)\\)", 1.0, 10.0, 0.5, R, "%")}
-            ${sliderHtml("s17-d", "資本折舊率 \\((d)\\)", 4.0, 14.0, 0.5, d, "%")}
-            ${sliderHtml("s17-a", "企業生產力 \\((A)\\)", 1.5, 3.5, 0.1, A, "")}
-            ${sliderHtml("s17-g", "股利永續成長率 \\((g)\\)", 0.0, 4.5, 0.25, gDiv, "%")}
+            ${sliderHtml("s17-r", "实际利率 \\((R)\\)", 1.0, 10.0, 0.5, R, "%")}
+            ${sliderHtml("s17-d", "资本折旧率 \\((d)\\)", 4.0, 14.0, 0.5, d, "%")}
+            ${sliderHtml("s17-a", "企业生产力 \\((A)\\)", 1.5, 3.5, 0.1, A, "")}
+            ${sliderHtml("s17-g", "股利永续增长率 \\((g)\\)", 0.0, 4.5, 0.25, gDiv, "%")}
             <div class="sim-insight" id="sim17-ins"></div>
           </div>
         </div>
@@ -177,18 +177,18 @@
           <polyline fill="none" stroke="var(--p4)" stroke-width="3" points="${mpkPts.join(" ")}" />
           <line x1="${pad.l}" y1="${sy(userCost)}" x2="${W - pad.r}" y2="${sy(userCost)}" stroke="var(--bad)" stroke-width="2.4" stroke-dasharray="6 3" />
           <circle cx="${sx(kPlot)}" cy="${sy(userCost)}" r="6" fill="var(--p4)" stroke="#fff" stroke-width="2" />
-          <text x="${W - pad.r - 6}" y="${sy(userCost) - 7}" text-anchor="end" font-size="11" font-weight="700" fill="var(--bad)">資本使用成本 (R+d) = ${(userCost * 100).toFixed(1)}%</text>
+          <text x="${W - pad.r - 6}" y="${sy(userCost) - 7}" text-anchor="end" font-size="11" font-weight="700" fill="var(--bad)">资本使用成本 (R+d) = ${(userCost * 100).toFixed(1)}%</text>
           <text x="${sx(kPlot) + 8}" y="${sy(userCost) + 16}" font-size="11" font-weight="800" fill="var(--p4)">K* = ${kStar.toFixed(1)}</text>
-          <text x="${pad.l + pw / 2}" y="${H - 10}" text-anchor="middle" font-size="11" fill="var(--ink-muted)">企業資本存量 K（右側代表擴大投資）</text>
-          <text x="15" y="${pad.t + ph / 2}" transform="rotate(-90 15 ${pad.t + ph / 2})" text-anchor="middle" font-size="11" fill="var(--ink-muted)">資本邊際報酬 MPK vs. 使用成本</text>
+          <text x="${pad.l + pw / 2}" y="${H - 10}" text-anchor="middle" font-size="11" fill="var(--ink-muted)">企业资本存量 K（右侧代表扩大投资）</text>
+          <text x="15" y="${pad.t + ph / 2}" transform="rotate(-90 15 ${pad.t + ph / 2})" text-anchor="middle" font-size="11" fill="var(--ink-muted)">资本边际报酬 MPK vs. 使用成本</text>
         `;
         el.querySelector("#sim17-kpis").innerHTML = `
-          <div class="kpi-card"><span class="kpi-label">資本使用成本 \\(R+d\\)</span><span class="kpi-num">${(userCost * 100).toFixed(1)}%</span></div>
-          <div class="kpi-card"><span class="kpi-label">最適資本存量 \\(K^*\\)</span><span class="kpi-num">${kStar.toFixed(2)}</span></div>
-          <div class="kpi-card"><span class="kpi-label">理論合理股價 \\(P\\)</span><span class="kpi-num">$${stockP.toFixed(1)}</span></div>
+          <div class="kpi-card"><span class="kpi-label">资本使用成本 \\(R+d\\)</span><span class="kpi-num">${(userCost * 100).toFixed(1)}%</span></div>
+          <div class="kpi-card"><span class="kpi-label">最适资本存量 \\(K^*\\)</span><span class="kpi-num">${kStar.toFixed(2)}</span></div>
+          <div class="kpi-card"><span class="kpi-label">理论合理股价 \\(P\\)</span><span class="kpi-num">$${stockP.toFixed(1)}</span></div>
         `;
         el.querySelector("#sim17-ins").innerHTML =
-          `<strong>投資與估值雙核心：</strong>降息（\\(R\\) 下降）一方面壓低企業資本使用成本 \\((R+d)\\)，使最適資本存量擴大至 <strong>\\(K^* = ${kStar.toFixed(2)}\\)</strong>（刺激實體投資 \\(I\\)）；另一方面透過折現分母縮小，推升股價至 <strong>$${stockP.toFixed(1)}</strong>，並提高 Tobin's \\(q\\)。`;
+          `<strong>投资与估值双核心：</strong>降息（\\(R\\) 下降）一方面压低企业资本使用成本 \\((R+d)\\)，使最适资本存量扩大至 <strong>\\(K^* = ${kStar.toFixed(2)}\\)</strong>（刺激实体投资 \\(I\\)）；另一方面通过折现分母缩小，推升股价至 <strong>$${stockP.toFixed(1)}</strong>，并提高 Tobin's \\(q\\)。`;
         if (window.renderMacroMath) window.renderMacroMath(el);
       }
       el.querySelectorAll("input").forEach((i) => i.addEventListener("input", update));
@@ -198,15 +198,15 @@
 
   // Ch. 18: Government Debt-to-GDP 30-Year Dynamics
   window.MACRO_SIMULATORS[18] = {
-    title: "政府債務佔 GDP 比率 30 年動態模擬器",
-    subtitle: "檢驗基本赤字率 \\((G-T)/Y\\)、實質利率 \\((r)\\) 與經濟成長率 \\((g)\\) 的賽跑：為何 \\(r > g\\) 是財政永續性的關鍵警戒線？",
+    title: "政府债务占 GDP 比率 30 年动态模拟器",
+    subtitle: "检验基本赤字率 \\((G-T)/Y\\)、实际利率 \\((r)\\) 与经济增长率 \\((g)\\) 的赛跑：为何 \\(r > g\\) 是财政可持续性的关键警戒线？",
     render(el) {
       let b0 = 100, defPct = 2.0, r = 3.0, g = 2.0;
       el.innerHTML = `
         <div class="sim-presets">
-          <button class="preset-btn active" data-p="warn">\\(r > g\\) 且維持基本赤字 (債務發散)</button>
-          <button class="preset-btn" data-p="grow">高速成長 \\(r < g\\) (稀釋債務)</button>
-          <button class="preset-btn" data-p="bal">平衡基本預算 \\((G=T)\\) 且 \\(r=g\\)</button>
+          <button class="preset-btn active" data-p="warn">\\(r > g\\) 且维持基本赤字 (债务发散)</button>
+          <button class="preset-btn" data-p="grow">高速增长 \\(r < g\\) (稀释债务)</button>
+          <button class="preset-btn" data-p="bal">平衡基本预算 \\((G=T)\\) 且 \\(r=g\\)</button>
         </div>
         <div class="sim-layout">
           <div>
@@ -214,10 +214,10 @@
             <div class="sim-kpis" id="sim18-kpis"></div>
           </div>
           <div class="sim-controls">
-            ${sliderHtml("s18-b0", "期初債務佔 GDP 比率 \\((B_0/Y_0)\\)", 40, 150, 5, b0, "%")}
+            ${sliderHtml("s18-b0", "期初债务占 GDP 比率 \\((B_0/Y_0)\\)", 40, 150, 5, b0, "%")}
             ${sliderHtml("s18-def", "基本赤字率 \\((G-T)/Y\\)", -3.0, 6.0, 0.5, defPct, "%")}
-            ${sliderHtml("s18-r", "政府實質舉債利率 \\((r)\\)", 0.5, 6.0, 0.25, r, "%")}
-            ${sliderHtml("s18-g", "實質 GDP 成長率 \\((g)\\)", 0.5, 5.5, 0.25, g, "%")}
+            ${sliderHtml("s18-r", "政府实际举债利率 \\((r)\\)", 0.5, 6.0, 0.25, r, "%")}
+            ${sliderHtml("s18-g", "实际 GDP 增长率 \\((g)\\)", 0.5, 5.5, 0.25, g, "%")}
             <div class="sim-insight" id="sim18-ins"></div>
           </div>
         </div>
@@ -253,17 +253,17 @@
           <line x1="${pad.l}" y1="${H - pad.b}" x2="${W - pad.r}" y2="${H - pad.b}" stroke="var(--ink-subtle)" stroke-width="1.5" />
           <line x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${H - pad.b}" stroke="var(--ink-subtle)" stroke-width="1.5" />
           <polyline fill="none" stroke="${explosive ? "var(--bad)" : "var(--p2)"}" stroke-width="3.2" points="${pts}" />
-          <text x="${pad.l + 8}" y="${sy(100) - 6}" font-size="10.5" fill="var(--ink-muted)">100% GDP 參考線</text>
-          <text x="${pad.l + pw / 2}" y="${H - 10}" text-anchor="middle" font-size="11" fill="var(--ink-muted)">未來年數 (0 → 30 年)</text>
-          <text x="15" y="${pad.t + ph / 2}" transform="rotate(-90 15 ${pad.t + ph / 2})" text-anchor="middle" font-size="11" fill="var(--ink-muted)">政府債務佔 GDP 比率 (%)</text>
+          <text x="${pad.l + 8}" y="${sy(100) - 6}" font-size="10.5" fill="var(--ink-muted)">100% GDP 参考线</text>
+          <text x="${pad.l + pw / 2}" y="${H - 10}" text-anchor="middle" font-size="11" fill="var(--ink-muted)">未来年数 (0 → 30 年)</text>
+          <text x="15" y="${pad.t + ph / 2}" transform="rotate(-90 15 ${pad.t + ph / 2})" text-anchor="middle" font-size="11" fill="var(--ink-muted)">政府债务占 GDP 比率 (%)</text>
         `;
         el.querySelector("#sim18-kpis").innerHTML = `
-          <div class="kpi-card"><span class="kpi-label">利率成長差 \\((r-g)\\)</span><span class="kpi-num">${(r - g >= 0 ? "+" : "")}${(r - g).toFixed(2)}%</span></div>
-          <div class="kpi-card"><span class="kpi-label">30 年後負債比</span><span class="kpi-num" style="color:${explosive ? "var(--bad)" : "var(--good)"}">${path[30].toFixed(1)}%</span></div>
-          <div class="kpi-card"><span class="kpi-label">利息支出負擔</span><span class="kpi-num">${((r / 100) * path[30]).toFixed(1)}% GDP</span></div>
+          <div class="kpi-card"><span class="kpi-label">利率增长差 \\((r-g)\\)</span><span class="kpi-num">${(r - g >= 0 ? "+" : "")}${(r - g).toFixed(2)}%</span></div>
+          <div class="kpi-card"><span class="kpi-label">30 年后负债比</span><span class="kpi-num" style="color:${explosive ? "var(--bad)" : "var(--good)"}">${path[30].toFixed(1)}%</span></div>
+          <div class="kpi-card"><span class="kpi-label">利息支出负担</span><span class="kpi-num">${((r / 100) * path[30]).toFixed(1)}% GDP</span></div>
         `;
         el.querySelector("#sim18-ins").innerHTML =
-          `<strong>債務動態方程式 \\(\\Delta b \\approx (r-g)b + \\text{基本赤字}\\)：</strong>目前 \\(r-g = ${(r - g).toFixed(2)}\\%\\)，加上每年 ${defPct.toFixed(1)}% 的基本赤字，30 年後債務佔 GDP 將來到 <strong>${path[30].toFixed(1)}%</strong>。這正是 21 世紀高齡化社會面臨醫療與退休金支出的嚴峻財政挑戰。`;
+          `<strong>债务动态方程 \\(\\Delta b \\approx (r-g)b + \\text{基本赤字}\\)：</strong>目前 \\(r-g = ${(r - g).toFixed(2)}\\%\\)，加上每年 ${defPct.toFixed(1)}% 的基本赤字，30 年后债务占 GDP 将来到 <strong>${path[30].toFixed(1)}%</strong>。这正是 21 世纪高龄化社会面临医疗与退休金支出的严峻财政挑战。`;
         if (window.renderMacroMath) window.renderMacroMath(el);
       }
       el.querySelectorAll(".preset-btn").forEach((b) => {
@@ -288,8 +288,8 @@
 
   // Ch. 19: Comparative Advantage PPF & Twin Deficits (NX = S - I)
   window.MACRO_SIMULATORS[19] = {
-    title: "比較利益 PPF 與雙赤字恆等式 \\((NX = S - I)\\) 模擬器",
-    subtitle: "觀察專業化分工如何讓消費點突破自身 PPF 邊界，並透過國民儲蓄 \\((S)\\) 與投資 \\((I)\\) 理解貿易逆差的本質",
+    title: "比较利益 PPF 与双赤字恒等式 \\((NX = S - I)\\) 模拟器",
+    subtitle: "观察专业化分工如何让消费点突破自身 PPF 边界，并通过国民储蓄 \\((S)\\) 与投资 \\((I)\\) 理解贸易逆差的本质",
     render(el) {
       let sPriv = 18.0, iDom = 20.0, govBal = -3.0;
       el.innerHTML = `
@@ -299,9 +299,9 @@
             <div class="sim-kpis" id="sim19-kpis"></div>
           </div>
           <div class="sim-controls">
-            ${sliderHtml("s19-s", "民間儲蓄 \\(S_{\\text{priv}}\\) (% GDP)", 10, 28, 0.5, sPriv, "%")}
-            ${sliderHtml("s19-g", "政府預算盈餘 \\(T-G\\) (% GDP)", -8, 4, 0.5, govBal, "%")}
-            ${sliderHtml("s19-i", "國內總投資 \\(I\\) (% GDP)", 12, 28, 0.5, iDom, "%")}
+            ${sliderHtml("s19-s", "民间储蓄 \\(S_{\\text{priv}}\\) (% GDP)", 10, 28, 0.5, sPriv, "%")}
+            ${sliderHtml("s19-g", "政府预算盈余 \\(T-G\\) (% GDP)", -8, 4, 0.5, govBal, "%")}
+            ${sliderHtml("s19-i", "国内总投资 \\(I\\) (% GDP)", 12, 28, 0.5, iDom, "%")}
             <div class="sim-insight" id="sim19-ins"></div>
           </div>
         </div>
@@ -321,9 +321,9 @@
         const H = 290;
         const barBaseY = 230, scale = 5.5;
         const bars = [
-          { label: "國民儲蓄 S", val: sNat, x: 345, col: "#0D9488" },
-          { label: "國內投資 I", val: iDom, x: 420, col: "#4F46E5" },
-          { label: "淨出口 NX", val: nx, x: 495, col: nx >= 0 ? "#059669" : "#DC2626" },
+          { label: "国民储蓄 S", val: sNat, x: 345, col: "#0D9488" },
+          { label: "国内投资 I", val: iDom, x: 420, col: "#4F46E5" },
+          { label: "净出口 NX", val: nx, x: 495, col: nx >= 0 ? "#059669" : "#DC2626" },
         ];
         let barsSvg = `<line x1="325" y1="${barBaseY}" x2="560" y2="${barBaseY}" stroke="var(--ink-subtle)" stroke-width="1.5" />`;
         bars.forEach((b) => {
@@ -344,21 +344,21 @@
           <line x1="40" y1="60" x2="265" y2="240" stroke="var(--good)" stroke-width="2.2" stroke-dasharray="5 3" />
           <circle cx="130" cy="165" r="5" fill="var(--ink-subtle)" />
           <circle cx="155" cy="152" r="5.5" fill="var(--good)" />
-          <text x="155" y="18" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--ink)">1. 比較利益突破 PPF 限制</text>
-          <text x="135" y="178" font-size="10" fill="var(--ink-muted)">自給自足</text>
-          <text x="163" y="148" font-size="10.5" font-weight="700" fill="var(--good)">貿易後消費 (雙贏)</text>
-          <text x="155" y="264" text-anchor="middle" font-size="10.5" fill="var(--ink-muted)">電腦產量 (本國具比較利益)</text>
+          <text x="155" y="18" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--ink)">1. 比较利益突破 PPF 限制</text>
+          <text x="135" y="178" font-size="10" fill="var(--ink-muted)">自给自足</text>
+          <text x="163" y="148" font-size="10.5" font-weight="700" fill="var(--good)">贸易后消费 (双赢)</text>
+          <text x="155" y="264" text-anchor="middle" font-size="10.5" fill="var(--ink-muted)">电脑产量 (本国具比较利益)</text>
           <!-- Right: Twin Deficits -->
-          <text x="445" y="18" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--ink)">2. 儲蓄與投資決定貿易差額 (NX = S - I)</text>
+          <text x="445" y="18" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--ink)">2. 储蓄与投资决定贸易差额 (NX = S - I)</text>
           ${barsSvg}
         `;
         el.querySelector("#sim19-kpis").innerHTML = `
-          <div class="kpi-card"><span class="kpi-label">國民儲蓄 \\(S\\)</span><span class="kpi-num">${sNat.toFixed(1)}%</span></div>
-          <div class="kpi-card"><span class="kpi-label">淨出口 \\(NX = S-I\\)</span><span class="kpi-num" style="color:${nx < 0 ? "var(--bad)" : "var(--good)"}">${nx >= 0 ? "+" : ""}${nx.toFixed(1)}%</span></div>
-          <div class="kpi-card"><span class="kpi-label">資本淨流出</span><span class="kpi-num">${nx >= 0 ? "淨借出給外國" : "淨向外國借款"}</span></div>
+          <div class="kpi-card"><span class="kpi-label">国民储蓄 \\(S\\)</span><span class="kpi-num">${sNat.toFixed(1)}%</span></div>
+          <div class="kpi-card"><span class="kpi-label">净出口 \\(NX = S-I\\)</span><span class="kpi-num" style="color:${nx < 0 ? "var(--bad)" : "var(--good)"}">${nx >= 0 ? "+" : ""}${nx.toFixed(1)}%</span></div>
+          <div class="kpi-card"><span class="kpi-label">资本净流出</span><span class="kpi-num">${nx >= 0 ? "净借出给外国" : "净向外国借款"}</span></div>
         `;
         el.querySelector("#sim19-ins").innerHTML =
-          `<strong>貿易赤字真相：</strong>根據國民所得會計恆等式，\\(NX = S - I = (S_{\\text{priv}} + (T-G)) - I = ${nx.toFixed(1)}\\%\\) GDP。當政府赤字擴大（\\(T-G\\) 為負）而國內投資不減時，國民儲蓄不足以支應投資，就必須向國外借錢，呈現貿易逆差（「雙赤字」現象）。`;
+          `<strong>贸易赤字真相：</strong>根据国民收入会计恒等式，\\(NX = S - I = (S_{\\text{priv}} + (T-G)) - I = ${nx.toFixed(1)}\\%\\) GDP。当政府赤字扩大（\\(T-G\\) 为负）而国内投资不减时，国民储蓄不足以支应投资，就必须向国外借钱，呈现贸易逆差（「双赤字」现象）。`;
         if (window.renderMacroMath) window.renderMacroMath(el);
       }
       el.querySelectorAll("input").forEach((i) => i.addEventListener("input", update));
@@ -368,39 +368,39 @@
 
   // Ch. 20: Policy Trilemma Triangle & Interest Parity
   window.MACRO_SIMULATORS[20] = {
-    title: "國際金融「不可能的三位一體 (Policy Trilemma)」互動三角",
-    subtitle: "點擊任意兩項政策目標，系統將高亮顯示必須放棄的第三項目標與現實代表經濟體，並計算利率平價對匯率的衝擊",
+    title: "国际金融「不可能的三位一体 (Policy Trilemma)」互动三角",
+    subtitle: "点击任意两项政策目标，系统将高亮显示必须放弃的第三项目标与现实代表经济体，并计算利率平价对汇率的冲击",
     render(el) {
       let choice = "us", rDom = 4.5, rFor = 2.5, eExp = 32.0;
       const regimes = {
         us: {
-          title: "選項 A：獨立貨幣政策 + 資本自由流動（放棄固定匯率）",
-          examples: "🇺🇸 美國、🇪🇺 歐元區、🇯🇵 日本、🇹🇼 台灣（浮動 / 管理浮動匯率）",
+          title: "选项 A：独立货币政策 + 资本自由流动（放弃固定汇率）",
+          examples: "🇺🇸 美国、🇪🇺 欧元区、🇯🇵 日本、🇹🇼 台湾（浮动 / 管理浮动汇率）",
           keep: [0, 1],
           drop: 2,
-          desc: "央行能專注國內通膨與就業自由升降息，同時資金自由進出國際市場；代價是匯率必須隨市場供需自由浮動。"
+          desc: "央行能专注国内通胀与就业自由升降息，同时资金自由进出国际市场；代价是汇率必须随市场供需自由浮动。"
         },
         hk: {
-          title: "選項 B：固定匯率 + 資本自由流動（放棄獨立貨幣政策）",
-          examples: "🇭🇰 香港聯繫匯率制、歷史上的金本位、🇪🇺 歐元區單一貨幣成員國",
+          title: "选项 B：固定汇率 + 资本自由流动（放弃独立货币政策）",
+          examples: "🇭🇰 香港联系汇率制、历史上的金本位、🇪🇺 欧元区单一货币成员国",
           keep: [1, 2],
           drop: 0,
-          desc: "匯率緊盯美元且資金自由流通，一旦聯準會升息，香港必須同步升息以維持匯率平價，失去獨立調節國內景氣的能力。"
+          desc: "汇率紧盯美元且资金自由流通，一旦美联储升息，香港必须同步升息以维持汇率平价，失去独立调节国内景气的能力。"
         },
         cn: {
-          title: "選項 C：固定/穩定匯率 + 獨立貨幣政策（放棄資本自由流動）",
-          examples: "🇨🇳 中國（資本帳管制時期）、布列敦森林體系 (1944–1971)",
+          title: "选项 C：固定/稳定汇率 + 独立货币政策（放弃资本自由流动）",
+          examples: "🇨🇳 中国（资本账管制时期）、布雷顿森林体系 (1944–1971)",
           keep: [0, 2],
           drop: 1,
-          desc: "為了同時穩住匯率並保留國內利率自主權，政府必須實施嚴格的外匯管制，限制民間與機構跨境資本自由移動。"
+          desc: "为了同时稳住汇率并保留国内利率自主权，政府必须实施严格的外汇管制，限制民间与机构跨境资本自由移动。"
         }
       };
 
       el.innerHTML = `
         <div class="sim-presets">
-          <button class="preset-btn active" data-r="us">浮動匯率 (美/歐/日/台)</button>
-          <button class="preset-btn" data-r="hk">聯繫/歐元制 (放棄獨立利率)</button>
-          <button class="preset-btn" data-r="cn">資本管制 (中國/布列敦體系)</button>
+          <button class="preset-btn active" data-r="us">浮动汇率 (美/欧/日/台)</button>
+          <button class="preset-btn" data-r="hk">联系/欧元制 (放弃独立利率)</button>
+          <button class="preset-btn" data-r="cn">资本管制 (中国/布雷顿体系)</button>
         </div>
         <div class="sim-layout">
           <div>
@@ -408,9 +408,9 @@
             <div class="sim-kpis" id="sim20-kpis"></div>
           </div>
           <div class="sim-controls">
-            ${sliderHtml("s20-rd", "本國名目利率 \\((i_{\\text{dom}})\\)", 0.0, 8.0, 0.25, rDom, "%")}
-            ${sliderHtml("s20-rf", "外國名目利率 \\((i_{\\text{for}})\\)", 0.0, 8.0, 0.25, rFor, "%")}
-            ${sliderHtml("s20-ee", "預期長期匯率 \\((E^e)\\)，本幣/外幣", 28.0, 36.0, 0.5, eExp, "")}
+            ${sliderHtml("s20-rd", "本国名义利率 \\((i_{\\text{dom}})\\)", 0.0, 8.0, 0.25, rDom, "%")}
+            ${sliderHtml("s20-rf", "外国名义利率 \\((i_{\\text{for}})\\)", 0.0, 8.0, 0.25, rFor, "%")}
+            ${sliderHtml("s20-ee", "预期长期汇率 \\((E^e)\\)，本币/外币", 28.0, 36.0, 0.5, eExp, "")}
             <div class="sim-insight" id="sim20-ins"></div>
           </div>
         </div>
@@ -428,9 +428,9 @@
         const reg = regimes[choice];
 
         const nodes = [
-          { x: 280, y: 52, label: "獨立貨幣政策" },
-          { x: 115, y: 238, label: "資本自由流動" },
-          { x: 445, y: 238, label: "固定匯率制度" },
+          { x: 280, y: 52, label: "独立货币政策" },
+          { x: 115, y: 238, label: "资本自由流动" },
+          { x: 445, y: 238, label: "固定汇率制度" },
         ];
         // Active edge connects the two kept nodes
         const [k1, k2] = reg.keep;
@@ -444,7 +444,7 @@
               fill="${isDrop ? "var(--bad-soft)" : "var(--p4-soft)"}"
               stroke="${isDrop ? "var(--bad)" : "var(--p4)"}" stroke-width="2.2" />
             <text x="${n.x}" y="${n.y + 5}" text-anchor="middle" font-size="13" font-weight="800"
-              fill="${isDrop ? "var(--bad)" : "var(--ink)"}">${isDrop ? "✕ 放棄：" : "✓ 保留："}${n.label}</text>
+              fill="${isDrop ? "var(--bad)" : "var(--ink)"}">${isDrop ? "✕ 放弃：" : "✓ 保留："}${n.label}</text>
           `;
         });
 
@@ -452,15 +452,15 @@
           <polygon points="280,52 115,238 445,238" fill="none" stroke="var(--border-strong)" stroke-width="2" stroke-dasharray="5 4" />
           <line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="var(--p4)" stroke-width="5" />
           ${nodesSvg}
-          <text x="280" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink-muted)">三者最多只能同時實現兩項</text>
+          <text x="280" y="168" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink-muted)">三者最多只能同时实现两项</text>
         `;
         el.querySelector("#sim20-kpis").innerHTML = `
           <div class="kpi-card"><span class="kpi-label">利差 \\((i_{\\text{dom}} - i_{\\text{for}})\\)</span><span class="kpi-num">${(rDom - rFor >= 0 ? "+" : "")}${(rDom - rFor).toFixed(2)}%</span></div>
-          <div class="kpi-card"><span class="kpi-label">即時匯率 \\(E_{\\text{today}}\\)</span><span class="kpi-num">${eSpot.toFixed(2)}</span></div>
-          <div class="kpi-card"><span class="kpi-label">本幣短期走勢</span><span class="kpi-num">${rDom > rFor ? "相對升值 (數字變小)" : rDom < rFor ? "相對貶值" : "平價均衡"}</span></div>
+          <div class="kpi-card"><span class="kpi-label">即时汇率 \\(E_{\\text{today}}\\)</span><span class="kpi-num">${eSpot.toFixed(2)}</span></div>
+          <div class="kpi-card"><span class="kpi-label">本币短期走势</span><span class="kpi-num">${rDom > rFor ? "相对升值 (数字变小)" : rDom < rFor ? "相对贬值" : "平价均衡"}</span></div>
         `;
         el.querySelector("#sim20-ins").innerHTML =
-          `<strong>${reg.title}</strong><br>代表案例：${reg.examples}<br>${reg.desc}（無拋補利率平價：當本國升息高於外國時，熱錢流入使本幣即期升值至 ${eSpot.toFixed(2)}）。`;
+          `<strong>${reg.title}</strong><br>代表案例：${reg.examples}<br>${reg.desc}（无抛补利率平价：当本国升息高于外国时，热钱流入使本币即期升值至 ${eSpot.toFixed(2)}）。`;
         if (window.renderMacroMath) window.renderMacroMath(el);
       }
       el.querySelectorAll(".preset-btn").forEach((b) => {
@@ -478,48 +478,48 @@
 
   // Ch. 21: Grand Synthesis & 5 Remaining Questions Explorer
   window.MACRO_SIMULATORS[21] = {
-    title: "總體經濟學全景整合圖與五大未解之謎探索器",
-    subtitle: "點擊下方兩大理論支柱與五大前沿問題，統整全書 21 章的知識架構",
+    title: "宏观经济学全景整合图与五大未解之谜探索器",
+    subtitle: "点击下方两大理论支柱与五大前沿问题，统整全书 21 章的知识架构",
     render(el) {
       let tab = "long";
       const tabs = {
         long: {
-          title: "支柱一：長期成長模型 (Ch. 3–8)",
+          title: "支柱一：长期增长模型 (Ch. 3–8)",
           items: [
-            "生活水準取決於生產力 \\(Y/L = \\bar{A} (K/Y)^{1/2}\\)",
-            "資本累積（梭羅模型）決定所得水準與轉換動態",
-            "創意與研發（羅默模型）才是永續成長的引擎",
-            "勞動市場浴缸模型決定自然失業率 \\(u^* = \\bar{s}/(\\bar{s}+\\bar{f})\\)",
-            "長期貨幣成長決定通貨膨脹 \\(\\pi = g_M - g_Y\\)"
+            "生活水平取决于生产力 \\(Y/L = \\bar{A} (K/Y)^{1/2}\\)",
+            "资本累积（索洛模型）决定收入水平与转换动态",
+            "创意与研发（罗默模型）才是永续增长的引擎",
+            "劳动市场浴缸模型决定自然失业率 \\(u^* = \\bar{s}/(\\bar{s}+\\bar{f})\\)",
+            "长期货币增长决定通货膨胀 \\(\\pi = g_M - g_Y\\)"
           ]
         },
         short: {
-          title: "支柱二：短期波動與政策 (Ch. 9–15)",
+          title: "支柱二：短期波动与政策 (Ch. 9–15)",
           items: [
-            "價格與通膨具黏性，總合需求衝擊會造成產出缺口 \\(\\tilde{Y}_t\\)",
-            "IS 曲線連結實質利率與總合需求：\\(\\tilde{Y}_t = \\bar{a} - \\bar{b}(R_t + \\bar{f} - \\bar{r})\\)",
-            "菲利浦曲線連結產出缺口與通膨變化：\\(\\Delta\\pi_t = \\bar{\\nu}\\tilde{Y}_t + \\bar{o}\\)",
-            "央行須遵守泰勒原則 \\((\\bar{m} > 0)\\) 才能錨定長期通膨",
-            "觸及零利率下限 (ZLB) 時需依賴財政政策與 QE"
+            "价格与通胀具粘性，总需求冲击会造成产出缺口 \\(\\tilde{Y}_t\\)",
+            "IS 曲线连接实际利率与总需求：\\(\\tilde{Y}_t = \\bar{a} - \\bar{b}(R_t + \\bar{f} - \\bar{r})\\)",
+            "菲利普斯曲线连接产出缺口与通胀变化：\\(\\Delta\\pi_t = \\bar{\\nu}\\tilde{Y}_t + \\bar{o}\\)",
+            "央行须遵守泰勒原则 \\((\\bar{m} > 0)\\) 才能锚定长期通胀",
+            "触及零利率下限 (ZLB) 时需依赖财政政策与 QE"
           ]
         },
         openq: {
-          title: "五大前沿未解之謎 (Remaining Questions)",
+          title: "五大前沿未解之谜 (Remaining Questions)",
           items: [
-            "1. 生產力減速與 AI 革命是否能重現 1990 年代或引發新成長？",
-            "2. 長期低實質利率 \\((r^*)\\) 的成因與極限在哪裡？",
-            "3. 貧富差距擴大與教育報酬上升如何影響總體穩定？",
-            "4. 高債務與高齡化社會下，21 世紀財政赤字該如何收斂？",
-            "5. 貨幣政策與金融穩定（防範資產泡沫）應如何協調？"
+            "1. 生产力减速与 AI 革命是否能重现 1990 年代或引发新增长？",
+            "2. 长期低实际利率 \\((r^*)\\) 的成因与极限在哪里？",
+            "3. 贫富差距扩大与教育报酬上升如何影响总体稳定？",
+            "4. 高债务与高龄化社会下，21 世纪财政赤字该如何收敛？",
+            "5. 货币政策与金融稳定（防范资产泡沫）应如何协调？"
           ]
         }
       };
 
       el.innerHTML = `
         <div class="sim-presets">
-          <button class="preset-btn active" data-t="long">長期供給與成長 (Ch.3–8)</button>
-          <button class="preset-btn" data-t="short">短期景氣與政策 (Ch.9–15)</button>
-          <button class="preset-btn" data-t="openq">五大前沿未解問題 (Ch.21)</button>
+          <button class="preset-btn active" data-t="long">长期供给与增长 (Ch.3–8)</button>
+          <button class="preset-btn" data-t="short">短期景气与政策 (Ch.9–15)</button>
+          <button class="preset-btn" data-t="openq">五大前沿未解问题 (Ch.21)</button>
         </div>
         <div id="sim21-board" style="background:var(--surface-alt);border:1px solid var(--border);border-radius:12px;padding:16px 18px"></div>
         <div class="sim-insight" id="sim21-ins" style="margin-top:12px"></div>
@@ -535,7 +535,7 @@
           <ul style="margin:0;padding-left:20px">${rows}</ul>
         `;
         el.querySelector("#sim21-ins").innerHTML =
-          `<strong>學習結語：</strong>掌握《總體經濟學》的終極心法在於分清「時間尺度」——用長期模型思考生產力、制度與人口；用短期模型分析利率、衝擊與政策穩定；並以第 16–20 章的個體基礎與國際視角貫通全局！`;
+          `<strong>学习结语：</strong>掌握《宏观经济学》的终极心法在于分清「时间尺度」——用长期模型思考生产力、制度与人口；用短期模型分析利率、冲击与政策稳定；并以第 16–20 章的微观基础与国际视角贯通全局！`;
         if (window.renderMacroMath) window.renderMacroMath(el);
       }
       el.querySelectorAll(".preset-btn").forEach((b) => {

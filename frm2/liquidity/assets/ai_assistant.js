@@ -2,7 +2,7 @@
   "use strict";
 
   var OPENROUTER_ENDPOINT = "https:" + "//openrouter.ai/api/v1/chat/completions";
-  var MODEL_NAME = "google/gemini-helium";
+  var MODEL_NAME = "deepseek/deepseek-v4.1-flash-1214:floor";
   var TEMPERATURE = 1;
   var VISION_ENABLED = true;
 

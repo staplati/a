@@ -37,8 +37,8 @@
 
   // Ch. 1: Openness vs Economy Size
   window.INTL_SIMULATORS[1] = {
-    title: "國際經濟雙支柱：貿易開放度與跨國比較儀表板",
-    subtitle: "調整一國經濟規模（GDP）與跨境成本，觀察進出口占國民所得比重為何在中小開放經濟體遠高於大型經濟體",
+    title: "国际经济双支柱：贸易开放度与跨国比较仪表板",
+    subtitle: "调整一国经济规模（GDP）与跨境成本，观察进出口占国民所得比重为何在中小开放经济体远高于大型经济体",
     render(el) {
       let gdpShare = 15, tradeFriction = 20;
       el.innerHTML = `
@@ -48,8 +48,8 @@
             <div class="sim-kpis" id="sim1-kpis"></div>
           </div>
           <div class="sim-controls">
-            ${sliderHtml("s1-gdp", "本國占全球 GDP 比重", 2, 40, 1, gdpShare, "%")}
-            ${sliderHtml("s1-fr", "運輸與制度貿易障礙係數", 5, 50, 5, tradeFriction, "%")}
+            ${sliderHtml("s1-gdp", "本国占全球 GDP 比重", 2, 40, 1, gdpShare, "%")}
+            ${sliderHtml("s1-fr", "运输与制度贸易障碍系数", 5, 50, 5, tradeFriction, "%")}
             <div class="sim-insight" id="sim1-ins"></div>
           </div>
         </div>
@@ -73,10 +73,10 @@
         }
 
         const refs = [
-          { name: "比利時/荷蘭 (小型極開放)", g: 2, op: 82 },
-          { name: "南韓/台灣", g: 3.5, op: 64 },
-          { name: "德國", g: 6, op: 46 },
-          { name: "美國 (大型多元)", g: 24, op: 14 },
+          { name: "比利时/荷兰 (小型极开放)", g: 2, op: 82 },
+          { name: "南韩/台湾", g: 3.5, op: 64 },
+          { name: "德国", g: 6, op: 46 },
+          { name: "美国 (大型多元)", g: 24, op: 14 },
         ];
         const refsSvg = refs.map((r) => `
           <circle cx="${sx(r.g)}" cy="${sy(r.op)}" r="4.5" fill="var(--p2)" />
@@ -88,18 +88,18 @@
           <polyline fill="none" stroke="var(--p1)" stroke-width="3" points="${pts.join(" ")}" />
           ${refsSvg}
           <circle cx="${sx(gdpShare)}" cy="${sy(openness)}" r="6.5" fill="var(--bad)" />
-          <text x="${sx(gdpShare) + 8}" y="${sy(openness) - 8}" font-size="11.5" font-weight="800" fill="var(--bad)">模擬經濟體 (${openness.toFixed(1)}%)</text>
-          <text x="${pad.l + pw / 2}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--ink-muted)">國家規模 (占世界 GDP %)</text>
-          <text x="14" y="${pad.t + ph / 2}" transform="rotate(-90 14 ${pad.t + ph / 2})" text-anchor="middle" font-size="11" fill="var(--ink-muted)">貿易開放度 (進出口均值/GDP %)</text>
+          <text x="${sx(gdpShare) + 8}" y="${sy(openness) - 8}" font-size="11.5" font-weight="800" fill="var(--bad)">模拟经济体 (${openness.toFixed(1)}%)</text>
+          <text x="${pad.l + pw / 2}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--ink-muted)">国家规模 (占世界 GDP %)</text>
+          <text x="14" y="${pad.t + ph / 2}" transform="rotate(-90 14 ${pad.t + ph / 2})" text-anchor="middle" font-size="11" fill="var(--ink-muted)">贸易开放度 (进出口均值/GDP %)</text>
         `;
 
         el.querySelector("#sim1-kpis").innerHTML = `
-          <div class="kpi-card"><span class="kpi-label">模擬貿易依存度</span><span class="kpi-num">${openness.toFixed(1)}%</span></div>
-          <div class="kpi-card"><span class="kpi-label">海外市場比例 \\(1 - s_i\\)</span><span class="kpi-num">${(100 - gdpShare).toFixed(0)}%</span></div>
-          <div class="kpi-card"><span class="kpi-label">國際經濟研究兩大支柱</span><span class="kpi-num" style="font-size:0.88rem">實物貿易 + 金融貨幣</span></div>
+          <div class="kpi-card"><span class="kpi-label">模拟贸易依存度</span><span class="kpi-num">${openness.toFixed(1)}%</span></div>
+          <div class="kpi-card"><span class="kpi-label">海外市场比例 \\(1 - s_i\\)</span><span class="kpi-num">${(100 - gdpShare).toFixed(0)}%</span></div>
+          <div class="kpi-card"><span class="kpi-label">国际经济研究两大支柱</span><span class="kpi-num" style="font-size:0.88rem">实物贸易 + 金融货币</span></div>
         `;
         el.querySelector("#sim1-ins").innerHTML =
-          `<strong>模型解讀：</strong>美國等大型經濟體內部市場與資源多樣性高，因此進出口占 GDP 比率低於小型經濟體（如比利時或台灣）；當全球運輸與關稅障礙下降（\\(${tradeFriction}\\%\\) 調降）時，各國貿易依存度曲線整體上移。`;
+          `<strong>模型解读：</strong>美国等大型经济体内部市场与资源多样性高，因此进出口占 GDP 比率低于小型经济体（如比利时或台湾）；当全球运输与关税障碍下降（\\(${tradeFriction}\\%\\) 调降）时，各国贸易依存度曲线整体上移。`;
         applyMath(el);
       }
       el.querySelectorAll("input").forEach((i) => i.addEventListener("input", update));
@@ -109,8 +109,8 @@
 
   // Ch. 2: Gravity Model of World Trade
   window.INTL_SIMULATORS[2] = {
-    title: "世界貿易引力模型（Gravity Model）互動模擬器",
-    subtitle: "體驗雙邊貿易額如何與兩國 GDP 乘積成正比、與地理距離及國界阻礙成反比",
+    title: "世界贸易引力模型（Gravity Model）互动模拟器",
+    subtitle: "体验双边贸易额如何与两国 GDP 乘积成正比、与地理距离及国界阻碍成反比",
     render(el) {
       let yA = 20, yB = 4, dist = 3, border = 1;
       el.innerHTML = `
@@ -120,10 +120,10 @@
             <div class="sim-kpis" id="sim2-kpis"></div>
           </div>
           <div class="sim-controls">
-            ${sliderHtml("s2-ya", "A 國經濟規模 YA (兆美元)", 1, 25, 1, yA, " 兆")}
-            ${sliderHtml("s2-yb", "夥伴國規模 YB (兆美元)", 0.5, 15, 0.5, yB, " 兆")}
-            ${sliderHtml("s2-d", "兩國距離 D (千公里)", 0.5, 12, 0.5, dist, " 千km")}
-            ${sliderHtml("s2-bd", "跨越國界障礙係數 (1=無國界, 3=一般國界)", 1, 5, 0.5, border, "x")}
+            ${sliderHtml("s2-ya", "A 国经济规模 YA (兆美元)", 1, 25, 1, yA, " 兆")}
+            ${sliderHtml("s2-yb", "伙伴国规模 YB (兆美元)", 0.5, 15, 0.5, yB, " 兆")}
+            ${sliderHtml("s2-d", "两国距离 D (千公里)", 0.5, 12, 0.5, dist, " 千km")}
+            ${sliderHtml("s2-bd", "跨越国界障碍系数 (1=无国界, 3=一般国界)", 1, 5, 0.5, border, "x")}
             <div class="sim-insight" id="sim2-ins"></div>
           </div>
         </div>
@@ -156,18 +156,18 @@
           ${svgGrid(W, H, pad, 5, 5)}
           <polyline fill="none" stroke="var(--p1)" stroke-width="3" points="${pts.join(" ")}" />
           <circle cx="${sx(dist)}" cy="${sy(curT)}" r="6.5" fill="var(--good)" />
-          <text x="${Math.min(W - pad.r - 135, sx(dist) + 8)}" y="${Math.max(pad.t + 20, sy(curT) - 8)}" font-size="11.5" font-weight="800" fill="var(--ink)">貿易額 = ${curT.toFixed(1)} 十億</text>
-          <text x="${pad.l + pw / 2}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--ink-muted)">雙邊距離 D (千公里)</text>
-          <text x="14" y="${pad.t + ph / 2}" transform="rotate(-90 14 ${pad.t + ph / 2})" text-anchor="middle" font-size="11" fill="var(--ink-muted)">預測雙邊貿易額 Tij</text>
+          <text x="${Math.min(W - pad.r - 135, sx(dist) + 8)}" y="${Math.max(pad.t + 20, sy(curT) - 8)}" font-size="11.5" font-weight="800" fill="var(--ink)">贸易额 = ${curT.toFixed(1)} 十亿</text>
+          <text x="${pad.l + pw / 2}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--ink-muted)">双边距离 D (千公里)</text>
+          <text x="14" y="${pad.t + ph / 2}" transform="rotate(-90 14 ${pad.t + ph / 2})" text-anchor="middle" font-size="11" fill="var(--ink-muted)">预测双边贸易额 Tij</text>
         `;
 
         el.querySelector("#sim2-kpis").innerHTML = `
-          <div class="kpi-card"><span class="kpi-label">預測雙邊貿易額 \\(T_{ij}\\)</span><span class="kpi-num">${curT.toFixed(1)} 十億美元</span></div>
-          <div class="kpi-card"><span class="kpi-label">經濟規模乘積 \\(Y_i Y_j\\)</span><span class="kpi-num">${(yA * yB).toFixed(1)}</span></div>
-          <div class="kpi-card"><span class="kpi-label">距離與國界折減</span><span class="kpi-num">${(100 / (Math.pow(dist, 1.05) * border)).toFixed(1)}%</span></div>
+          <div class="kpi-card"><span class="kpi-label">预测双边贸易额 \\(T_{ij}\\)</span><span class="kpi-num">${curT.toFixed(1)} 十亿美元</span></div>
+          <div class="kpi-card"><span class="kpi-label">经济规模乘积 \\(Y_i Y_j\\)</span><span class="kpi-num">${(yA * yB).toFixed(1)}</span></div>
+          <div class="kpi-card"><span class="kpi-label">距离与国界折减</span><span class="kpi-num">${(100 / (Math.pow(dist, 1.05) * border)).toFixed(1)}%</span></div>
         `;
         el.querySelector("#sim2-ins").innerHTML =
-          `<strong>模型解讀：</strong>引力模型 \\(T_{ij} = A \\cdot Y_i Y_j / D_{ij}\\) 精準解釋了為何美國與德國、英國貿易龐大，且與近鄰加拿大、墨西哥貿易遠超過理論純經濟規模占比；即使簽訂自貿協定（如 USMCA），國界效應仍使省際貿易顯著高於跨國貿易。`;
+          `<strong>模型解读：</strong>引力模型 \\(T_{ij} = A \\cdot Y_i Y_j / D_{ij}\\) 精准解释了为何美国与德国、英国贸易庞大，且与近邻加拿大、墨西哥贸易远超过理论纯经济规模占比；即使签订自贸协定（如 USMCA），国界效应仍使省际贸易显著高于跨国贸易。`;
         applyMath(el);
       }
       el.querySelectorAll("input").forEach((i) => i.addEventListener("input", update));
@@ -177,8 +177,8 @@
 
   // Ch. 3: Ricardian Model (RS & RD + Relative Wage)
   window.INTL_SIMULATORS[3] = {
-    title: "李嘉圖比較利益模型：世界相對供需 (RS–RD) 與相對工資",
-    subtitle: "調整本國與外國的單位勞動投入，觀察絕對利益與比較利益如何決定專業化分工與貿易利得",
+    title: "李嘉图比较优势模型：世界相对供需 (RS–RD) 与相对工资",
+    subtitle: "调整本国与外国的单位劳动投入，观察绝对优势与比较优势如何决定专业化分工与贸易利得",
     render(el) {
       let aLC = 1, aLW = 2, aLCs = 6, aLWs = 3, rdShift = 1.0;
       el.innerHTML = `
@@ -188,10 +188,10 @@
             <div class="sim-kpis" id="sim3-kpis"></div>
           </div>
           <div class="sim-controls">
-            ${sliderHtml("s3-alc", "本國乳酪單位勞動 aLC (小時/磅)", 0.5, 4, 0.5, aLC, "")}
-            ${sliderHtml("s3-alw", "本國葡萄酒單位勞動 aLW (小時/加侖)", 1, 5, 0.5, aLW, "")}
-            ${sliderHtml("s3-alcs", "外國乳酪單位勞動 aLC* (小時/磅)", 2, 8, 0.5, aLCs, "")}
-            ${sliderHtml("s3-rd", "世界對乳酪相對需求強度", 0.4, 2.2, 0.1, rdShift, "x")}
+            ${sliderHtml("s3-alc", "本国乳酪单位劳动 aLC (小时/磅)", 0.5, 4, 0.5, aLC, "")}
+            ${sliderHtml("s3-alw", "本国葡萄酒单位劳动 aLW (小时/加仑)", 1, 5, 0.5, aLW, "")}
+            ${sliderHtml("s3-alcs", "外国乳酪单位劳动 aLC* (小时/磅)", 2, 8, 0.5, aLCs, "")}
+            ${sliderHtml("s3-rd", "世界对乳酪相对需求强度", 0.4, 2.2, 0.1, rdShift, "x")}
             <div class="sim-insight" id="sim3-ins"></div>
           </div>
         </div>
@@ -224,7 +224,7 @@
         }
 
         const relWage = (pEq * aLWs) / aLC; // w/w* when Home specializes in Cheese, Foreign in Wine
-        const homeSpec = pHome <= pFor ? "乳酪 (比較利益)" : "葡萄酒 (比較利益)";
+        const homeSpec = pHome <= pFor ? "乳酪 (比较优势)" : "葡萄酒 (比较优势)";
 
         const W = 560, H = 310, pad = { l: 50, r: 24, t: 24, b: 40 };
         const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
@@ -259,18 +259,18 @@
           <text x="${pad.l + 5}" y="${sy(pHigh) - 4}" font-size="10" fill="var(--ink-muted)">上界 = ${pHigh.toFixed(2)}</text>
           <circle cx="${sx(qEq)}" cy="${sy(pEq)}" r="6" fill="var(--good)" />
           <text x="${sx(qEq) + 8}" y="${sy(pEq) - 6}" font-size="11" font-weight="800" fill="var(--ink)">均衡 (PC/PW)* = ${pEq.toFixed(2)}</text>
-          <text x="${pad.l + pw / 2}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--ink-muted)">世界乳酪相對產量 (QC + QC*) / (QW + QW*)</text>
-          <text x="14" y="${pad.t + ph / 2}" transform="rotate(-90 14 ${pad.t + ph / 2})" text-anchor="middle" font-size="11" fill="var(--ink-muted)">乳酪相對價格 PC/PW</text>
+          <text x="${pad.l + pw / 2}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--ink-muted)">世界乳酪相对产量 (QC + QC*) / (QW + QW*)</text>
+          <text x="14" y="${pad.t + ph / 2}" transform="rotate(-90 14 ${pad.t + ph / 2})" text-anchor="middle" font-size="11" fill="var(--ink-muted)">乳酪相对价格 PC/PW</text>
         `;
 
         el.querySelector("#sim3-kpis").innerHTML = `
-          <div class="kpi-card"><span class="kpi-label">本國機會成本 \\(a_{LC}/a_{LW}\\)</span><span class="kpi-num">${pHome.toFixed(2)}</span></div>
-          <div class="kpi-card"><span class="kpi-label">外國機會成本 \\(a_{LC}^*/a_{LW}^*\\)</span><span class="kpi-num">${pFor.toFixed(2)}</span></div>
-          <div class="kpi-card"><span class="kpi-label">均衡相對價格 \\((P_C/P_W)^*\\)</span><span class="kpi-num">${pEq.toFixed(2)}</span></div>
-          <div class="kpi-card"><span class="kpi-label">本國專業分工方向</span><span class="kpi-num" style="font-size:0.9rem">${homeSpec}</span></div>
+          <div class="kpi-card"><span class="kpi-label">本国机会成本 \\(a_{LC}/a_{LW}\\)</span><span class="kpi-num">${pHome.toFixed(2)}</span></div>
+          <div class="kpi-card"><span class="kpi-label">外国机会成本 \\(a_{LC}^*/a_{LW}^*\\)</span><span class="kpi-num">${pFor.toFixed(2)}</span></div>
+          <div class="kpi-card"><span class="kpi-label">均衡相对价格 \\((P_C/P_W)^*\\)</span><span class="kpi-num">${pEq.toFixed(2)}</span></div>
+          <div class="kpi-card"><span class="kpi-label">本国专业分工方向</span><span class="kpi-num" style="font-size:0.9rem">${homeSpec}</span></div>
         `;
         el.querySelector("#sim3-ins").innerHTML =
-          `<strong>模型解讀：</strong>只要兩國機會成本不同（\\(${pHome.toFixed(2)}\\) 與 \\(${pFor.toFixed(2)}\\)），即使本國或外國擁有全面絕對利益，雙方仍能透過專業分工擴張消費可能邊界！均衡相對價格落於兩國自給自足價格之間，此時本國與外國工資比約為 \\(w/w^* \\approx ${relWage.toFixed(2)}\\)，反映相對生產力差異（破除「血汗工資」迷思）。`;
+          `<strong>模型解读：</strong>只要两国机会成本不同（\\(${pHome.toFixed(2)}\\) 与 \\(${pFor.toFixed(2)}\\)），即使本国或外国拥有全面绝对优势，双方仍能通过专业分工扩张消费可能边界！均衡相对价格落于两国自给自足价格之间，此时本国与外国工资比约为 \\(w/w^* \\approx ${relWage.toFixed(2)}\\)，反映相对生产力差异（破除「血汗工资」迷思）。`;
         applyMath(el);
       }
       el.querySelectorAll("input").forEach((i) => i.addEventListener("input", update));
@@ -280,8 +280,8 @@
 
   // Ch. 4: Specific Factors Model (Labor Allocation & Income Distribution)
   window.INTL_SIMULATORS[4] = {
-    title: "特定要素模型：勞動配置與貿易後的所得重分配",
-    subtitle: "調高製造品相對價格 PM，觀察勞動如何由農業轉向製造業，以及資本家、地主與勞工誰贏誰輸",
+    title: "特定要素模型：劳动配置与贸易后的所得重分配",
+    subtitle: "调高制造品相对价格 PM，观察劳动如何由农业转向制造业，以及资本家、地主与劳工谁赢谁输",
     render(el) {
       let pm = 1.0, pf = 1.0;
       el.innerHTML = `
@@ -291,8 +291,8 @@
             <div class="sim-kpis" id="sim4-kpis"></div>
           </div>
           <div class="sim-controls">
-            ${sliderHtml("s4-pm", "製造業產品價格 PM", 0.7, 1.6, 0.05, pm, "")}
-            ${sliderHtml("s4-pf", "糧食價格 PF", 0.7, 1.4, 0.05, pf, "")}
+            ${sliderHtml("s4-pm", "制造业产品价格 PM", 0.7, 1.6, 0.05, pm, "")}
+            ${sliderHtml("s4-pf", "粮食价格 PF", 0.7, 1.4, 0.05, pf, "")}
             <div class="sim-insight" id="sim4-ins"></div>
           </div>
         </div>
@@ -325,17 +325,17 @@
           <line x1="${pad.l}" y1="${sy(wage)}" x2="${sx(lm)}" y2="${sy(wage)}" stroke="var(--ink-subtle)" stroke-dasharray="4 3" />
           <circle cx="${sx(lm)}" cy="${sy(wage)}" r="6" fill="var(--good)" />
           <text x="${sx(lm) + 8}" y="${sy(wage) - 8}" font-size="11" font-weight="800" fill="var(--ink)">w = ${wage.toFixed(1)}, LM = ${lm.toFixed(1)}</text>
-          <text x="${pad.l + pw / 2}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--ink-muted)">製造業勞動投入 LM (向右) / 農業 LF = 100 - LM (向左)</text>
-          <text x="14" y="${pad.t + ph / 2}" transform="rotate(-90 14 ${pad.t + ph / 2})" text-anchor="middle" font-size="11" fill="var(--ink-muted)">名目工資 w</text>
+          <text x="${pad.l + pw / 2}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--ink-muted)">制造业劳动投入 LM (向右) / 农业 LF = 100 - LM (向左)</text>
+          <text x="14" y="${pad.t + ph / 2}" transform="rotate(-90 14 ${pad.t + ph / 2})" text-anchor="middle" font-size="11" fill="var(--ink-muted)">名义工资 w</text>
         `;
 
         el.querySelector("#sim4-kpis").innerHTML = `
-          <div class="kpi-card"><span class="kpi-label">製造業雇用 \\(L_M\\)</span><span class="kpi-num">${lm.toFixed(1)}</span></div>
-          <div class="kpi-card"><span class="kpi-label">製造品實質工資 \\(w/P_M\\)</span><span class="kpi-num">${wOverPm.toFixed(1)}</span></div>
-          <div class="kpi-card"><span class="kpi-label">糧食實質工資 \\(w/P_F\\)</span><span class="kpi-num">${wOverPf.toFixed(1)}</span></div>
+          <div class="kpi-card"><span class="kpi-label">制造业雇用 \\(L_M\\)</span><span class="kpi-num">${lm.toFixed(1)}</span></div>
+          <div class="kpi-card"><span class="kpi-label">制造品实际工资 \\(w/P_M\\)</span><span class="kpi-num">${wOverPm.toFixed(1)}</span></div>
+          <div class="kpi-card"><span class="kpi-label">粮食实际工资 \\(w/P_F\\)</span><span class="kpi-num">${wOverPf.toFixed(1)}</span></div>
         `;
         el.querySelector("#sim4-ins").innerHTML =
-          `<strong>模型解讀：</strong>當出口品 \\(P_M\\) 上升時，名目工資 \\(w\\) 上升但幅度小於 \\(P_M\\)，因此 <strong>資本家（製造業特定要素）實質所得明確大增、地主（進口競爭部門特定要素）實質所得明確下降</strong>，而移動要素「勞工」的福祉變動取決於其消費籃子權重（\\(w/P_M\\) 降、\\(w/P_F\\) 升），解釋了為何貿易保護遊說常由產業特定利益主導！`;
+          `<strong>模型解读：</strong>当出口品 \\(P_M\\) 上升时，名义工资 \\(w\\) 上升但幅度小于 \\(P_M\\)，因此 <strong>资本家（制造业特定要素）实际收入明确大增、地主（进口竞争部门特定要素）实际收入明确下降</strong>，而移动要素「劳工」的福祉变动取决于其消费篮子权重（\\(w/P_M\\) 降、\\(w/P_F\\) 升），解释了为何贸易保护游说常由产业特定利益主导！`;
         applyMath(el);
       }
       el.querySelectorAll("input").forEach((i) => i.addEventListener("input", update));
@@ -345,8 +345,8 @@
 
   // Ch. 5: Heckscher-Ohlin Model (Stolper-Samuelson & Rybczynski)
   window.INTL_SIMULATORS[5] = {
-    title: "赫克歇爾－歐林模型：價格、要素報酬與資源擴張雙重效應",
-    subtitle: "模擬資本與勞動稟賦變化（羅布欽斯基效應）及商品相對價格變化（史托普－薩繆爾森效應）",
+    title: "赫克歇尔-俄林模型：价格、要素报酬与资源扩张双重效应",
+    subtitle: "模拟资本与劳动禀赋变化（雷布津斯基效应）及商品相对价格变化（斯托尔珀-萨缪尔森效应）",
     render(el) {
       let kEndow = 120, pcRel = 1.0;
       el.innerHTML = `
@@ -356,8 +356,8 @@
             <div class="sim-kpis" id="sim5-kpis"></div>
           </div>
           <div class="sim-controls">
-            ${sliderHtml("s5-k", "資本稟賦 K (勞力固定 L=100; 糧食為資本密集)", 80, 180, 5, kEndow, "")}
-            ${sliderHtml("s5-p", "布料相對價格 PC/PF (布料為勞動密集)", 0.7, 1.5, 0.05, pcRel, "")}
+            ${sliderHtml("s5-k", "资本禀赋 K (劳力固定 L=100; 粮食为资本密集)", 80, 180, 5, kEndow, "")}
+            ${sliderHtml("s5-p", "布料相对价格 PC/PF (布料为劳动密集)", 0.7, 1.5, 0.05, pcRel, "")}
             <div class="sim-insight" id="sim5-ins"></div>
           </div>
         </div>
@@ -392,27 +392,27 @@
 
           <rect x="170" y="${sy(qf)}" width="62" height="${bh(qf)}" fill="var(--p2)" rx="4" />
           <text x="201" y="${sy(qf) - 7}" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--p2)">${qf.toFixed(1)}</text>
-          <text x="201" y="${H - 14}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">糧食 QF (K密集)</text>
+          <text x="201" y="${H - 14}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">粮食 QF (K密集)</text>
 
           <line x1="280" y1="${pad.t}" x2="280" y2="${H - pad.b}" stroke="var(--border-strong)" stroke-dasharray="4 3" />
 
           <!-- Right: Stolper-Samuelson Factor Prices (scaled x100) -->
           <rect x="330" y="${sy(realW * 100)}" width="62" height="${bh(realW * 100)}" fill="var(--warn)" rx="4" />
           <text x="361" y="${sy(realW * 100) - 7}" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--warn)">${realW.toFixed(2)}</text>
-          <text x="361" y="${H - 14}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">工資 w/PF</text>
+          <text x="361" y="${H - 14}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">工资 w/PF</text>
 
           <rect x="415" y="${sy(realR * 100)}" width="62" height="${bh(realR * 100)}" fill="var(--p4)" rx="4" />
           <text x="446" y="${sy(realR * 100) - 7}" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--p4)">${realR.toFixed(2)}</text>
-          <text x="446" y="${H - 14}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">資本報酬 r/PF</text>
+          <text x="446" y="${H - 14}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">资本报酬 r/PF</text>
         `;
 
         el.querySelector("#sim5-kpis").innerHTML = `
-          <div class="kpi-card"><span class="kpi-label">布料產量 \\(Q_C\\)</span><span class="kpi-num">${qc.toFixed(1)}</span></div>
-          <div class="kpi-card"><span class="kpi-label">糧食產量 \\(Q_F\\)</span><span class="kpi-num">${qf.toFixed(1)}</span></div>
-          <div class="kpi-card"><span class="kpi-label">要素相對報酬 \\(w/r\\)</span><span class="kpi-num">${(realW / realR).toFixed(2)}</span></div>
+          <div class="kpi-card"><span class="kpi-label">布料产量 \\(Q_C\\)</span><span class="kpi-num">${qc.toFixed(1)}</span></div>
+          <div class="kpi-card"><span class="kpi-label">粮食产量 \\(Q_F\\)</span><span class="kpi-num">${qf.toFixed(1)}</span></div>
+          <div class="kpi-card"><span class="kpi-label">要素相对报酬 \\(w/r\\)</span><span class="kpi-num">${(realW / realR).toFixed(2)}</span></div>
         `;
         el.querySelector("#sim5-ins").innerHTML =
-          `<strong>模型解讀：</strong>(1) 羅布欽斯基定理：當資本 \\(K\\) 增加至 \\(${kEndow}\\)，資本密集財糧食 \\(Q_F\\) 產量擴張，勞動密集財布料 \\(Q_C\\) 反而萎縮；(2) 史托普－薩繆爾森效應：若布料價格 \\(P_C/P_F\\) 升至 \\(${pcRel.toFixed(2)}\\)，布料密集使用的「勞動」實質報酬 \\(w/P_F\\) 放大上升至 \\(${realW.toFixed(2)}\\)，而資本所有者實質報酬下降至 \\(${realR.toFixed(2)}\\)。`;
+          `<strong>模型解读：</strong>(1) 雷布津斯基定理：当资本 \\(K\\) 增加至 \\(${kEndow}\\)，资本密集财粮食 \\(Q_F\\) 产量扩张，劳动密集财布料 \\(Q_C\\) 反而萎缩；(2) 斯托尔珀-萨缪尔森效应：若布料价格 \\(P_C/P_F\\) 升至 \\(${pcRel.toFixed(2)}\\)，布料密集使用的「劳动」实际报酬 \\(w/P_F\\) 放大上升至 \\(${realW.toFixed(2)}\\)，而资本所有者实际报酬下降至 \\(${realR.toFixed(2)}\\)。`;
         applyMath(el);
       }
       el.querySelectorAll("input").forEach((i) => i.addEventListener("input", update));
@@ -422,14 +422,14 @@
 
   // Ch. 6: Standard Trade Model (Terms of Trade & Biased Growth)
   window.INTL_SIMULATORS[6] = {
-    title: "標準貿易模型：經濟成長偏向與貿易條件（TOT）變動",
-    subtitle: "切換出口偏向成長與進口偏向成長，觀察世界相對供給曲線 RS 移動如何改善或惡化本國貿易條件",
+    title: "标准贸易模型：经济成长偏向与贸易条件（TOT）变动",
+    subtitle: "切换出口偏向成长与进口偏向成长，观察世界相对供给曲线 RS 移动如何改善或恶化本国贸易条件",
     render(el) {
       let growthBias = 20, biasType = "export";
       el.innerHTML = `
         <div class="sim-presets">
-          <button class="preset-btn active" data-bt="export">出口偏向成長 (RS 右移，本國 TOT 惡化)</button>
-          <button class="preset-btn" data-bt="import">進口偏向成長 (RS 左移，本國 TOT 改善)</button>
+          <button class="preset-btn active" data-bt="export">出口偏向成长 (RS 右移，本国 TOT 恶化)</button>
+          <button class="preset-btn" data-bt="import">进口偏向成长 (RS 左移，本国 TOT 改善)</button>
         </div>
         <div class="sim-layout">
           <div>
@@ -437,7 +437,7 @@
             <div class="sim-kpis" id="sim6-kpis"></div>
           </div>
           <div class="sim-controls">
-            ${sliderHtml("s6-gb", "成長衝擊幅度", 0, 40, 2, growthBias, "%")}
+            ${sliderHtml("s6-gb", "成长冲击幅度", 0, 40, 2, growthBias, "%")}
             <div class="sim-insight" id="sim6-ins"></div>
           </div>
         </div>
@@ -478,19 +478,19 @@
           <circle cx="${sx(q0)}" cy="${sy(p0)}" r="5" fill="var(--ink-subtle)" />
           <circle cx="${sx(q1)}" cy="${sy(p1)}" r="6" fill="var(--good)" />
           <text x="${sx(q1) + 8}" y="${sy(p1) - 8}" font-size="11" font-weight="800" fill="var(--ink)">新 TOT = ${p1.toFixed(2)}</text>
-          <text x="${pad.l + pw / 2}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--ink-muted)">世界出口財相對數量 (QC+QC*)/(QF+QF*)</text>
-          <text x="14" y="${pad.t + ph / 2}" transform="rotate(-90 14 ${pad.t + ph / 2})" text-anchor="middle" font-size="11" fill="var(--ink-muted)">本國貿易條件 PC/PF</text>
+          <text x="${pad.l + pw / 2}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--ink-muted)">世界出口财相对数量 (QC+QC*)/(QF+QF*)</text>
+          <text x="14" y="${pad.t + ph / 2}" transform="rotate(-90 14 ${pad.t + ph / 2})" text-anchor="middle" font-size="11" fill="var(--ink-muted)">本国贸易条件 PC/PF</text>
         `;
 
         el.querySelector("#sim6-kpis").innerHTML = `
-          <div class="kpi-card"><span class="kpi-label">原貿易條件 \\(P_C/P_F\\)</span><span class="kpi-num">${p0.toFixed(2)}</span></div>
-          <div class="kpi-card"><span class="kpi-label">新貿易條件 \\((P_C/P_F)'\\)</span><span class="kpi-num">${p1.toFixed(2)}</span></div>
-          <div class="kpi-card"><span class="kpi-label">TOT 變動方向</span><span class="kpi-num" style="color:${totPct >= 0 ? "var(--good)" : "var(--bad)"}">${totPct >= 0 ? "+" : ""}${totPct.toFixed(1)}%</span></div>
+          <div class="kpi-card"><span class="kpi-label">原贸易条件 \\(P_C/P_F\\)</span><span class="kpi-num">${p0.toFixed(2)}</span></div>
+          <div class="kpi-card"><span class="kpi-label">新贸易条件 \\((P_C/P_F)'\\)</span><span class="kpi-num">${p1.toFixed(2)}</span></div>
+          <div class="kpi-card"><span class="kpi-label">TOT 变动方向</span><span class="kpi-num" style="color:${totPct >= 0 ? "var(--good)" : "var(--bad)"}">${totPct >= 0 ? "+" : ""}${totPct.toFixed(1)}%</span></div>
         `;
         el.querySelector("#sim6-ins").innerHTML =
           biasType === "export"
-            ? `<strong>模型解讀：</strong>本國發生出口偏向成長使世界出口品供給 \\(RS\\) 右移，壓低自身出口相對價格 \\(P_C/P_F\\)（本國貿易條件惡化 <strong>${totPct.toFixed(1)}%</strong>），並將部分成長果實外溢給貿易夥伴；極端情況下若 TOT 惡化過劇，可能出現「悲慘成長（Immiserizing Growth）」。`
-            : `<strong>模型解讀：</strong>本國進口偏向成長（或外國出口偏向成長）使 \\(RS\\) 左移，推升本國出口相對價格（TOT 改善 <strong>+${totPct.toFixed(1)}%</strong>），兼享國內產能擴張與貿易條件紅利。`;
+            ? `<strong>模型解读：</strong>本国发生出口偏向成长使世界出口品供给 \\(RS\\) 右移，压低自身出口相对价格 \\(P_C/P_F\\)（本国贸易条件恶化 <strong>${totPct.toFixed(1)}%</strong>），并将部分成长果实外溢给贸易伙伴；极端情况下若 TOT 恶化过剧，可能出现「悲惨增长（Immiserizing Growth）」。`
+            : `<strong>模型解读：</strong>本国进口偏向成长（或外国出口偏向成长）使 \\(RS\\) 左移，推升本国出口相对价格（TOT 改善 <strong>+${totPct.toFixed(1)}%</strong>），兼享国内产能扩张与贸易条件红利。`;
         applyMath(el);
       }
       el.querySelectorAll("input").forEach((i) => i.addEventListener("input", update));
@@ -500,8 +500,8 @@
 
   // Ch. 7: External Economies of Scale & Lock-in
   window.INTL_SIMULATORS[7] = {
-    title: "外部規模經濟：產業規模擴大、成本下降與歷史路徑鎖定",
-    subtitle: "比較低成本後進國與享有先發規模優勢的既有中心，為何有時會出現「歷史鎖定」或貿易後兩國皆受惠",
+    title: "外部规模经济：产业规模扩大、成本下降与历史路径锁定",
+    subtitle: "比较低成本后进国与享有先发规模优势的既有中心，为何有时会出现「历史锁定」或贸易后两国皆受惠",
     render(el) {
       let worldDemand = 60, lateAdv = 15;
       el.innerHTML = `
@@ -511,8 +511,8 @@
             <div class="sim-kpis" id="sim7-kpis"></div>
           </div>
           <div class="sim-controls">
-            ${sliderHtml("s7-wd", "世界產業需求規模", 30, 95, 5, worldDemand, "")}
-            ${sliderHtml("s7-la", "後進國固定要素成本優勢 (%)", 0, 30, 3, lateAdv, "%")}
+            ${sliderHtml("s7-wd", "世界产业需求规模", 30, 95, 5, worldDemand, "")}
+            ${sliderHtml("s7-la", "后进国固定要素成本优势 (%)", 0, 30, 3, lateAdv, "%")}
             <div class="sim-insight" id="sim7-ins"></div>
           </div>
         </div>
@@ -540,26 +540,26 @@
           <line x1="${sx(0)}" y1="${sy(85)}" x2="${sx(100)}" y2="${sy(30)}" stroke="var(--p1)" stroke-width="2.6" />
           <text x="${sx(18)}" y="${sy(75) - 10}" font-size="11" font-weight="700" fill="var(--p1)">既有中心 AC1</text>
           <line x1="${sx(0)}" y1="${sy(acLate0)}" x2="${sx(100)}" y2="${sy(Math.max(20, acLate0 - 55))}" stroke="var(--p2)" stroke-width="2.6" />
-          <text x="${sx(48)}" y="${sy(Math.max(22, acLate0 - 26)) + 16}" font-size="11" font-weight="700" fill="var(--p2)">後進潛力國 AC2</text>
+          <text x="${sx(48)}" y="${sy(Math.max(22, acLate0 - 26)) + 16}" font-size="11" font-weight="700" fill="var(--p2)">后进潜力国 AC2</text>
           <line x1="${pad.l}" y1="${sy(acIncAtQ)}" x2="${sx(worldDemand)}" y2="${sy(acIncAtQ)}" stroke="var(--warn)" stroke-dasharray="4 3" stroke-width="1.8" />
           <circle cx="${sx(worldDemand)}" cy="${sy(acIncAtQ)}" r="6" fill="var(--p1)" />
           <circle cx="${sx(0)}" cy="${sy(acLate0)}" r="5.5" fill="var(--p2)" />
-          <text x="${sx(worldDemand) + 6}" y="${sy(acIncAtQ) - 8}" font-size="10.5" font-weight="800" fill="var(--p1)">現價 P1 = ${acIncAtQ.toFixed(1)}</text>
-          <text x="${sx(2)}" y="${sy(acLate0) + 14}" font-size="10.5" font-weight="800" fill="var(--p2)">起點 C0 = ${acLate0.toFixed(1)}</text>
-          <text x="${pad.l + pw / 2}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--ink-muted)">產業總產量 Q (外部規模經濟)</text>
-          <text x="14" y="${pad.t + ph / 2}" transform="rotate(-90 14 ${pad.t + ph / 2})" text-anchor="middle" font-size="11" fill="var(--ink-muted)">平均成本 AC / 價格 P</text>
+          <text x="${sx(worldDemand) + 6}" y="${sy(acIncAtQ) - 8}" font-size="10.5" font-weight="800" fill="var(--p1)">现价 P1 = ${acIncAtQ.toFixed(1)}</text>
+          <text x="${sx(2)}" y="${sy(acLate0) + 14}" font-size="10.5" font-weight="800" fill="var(--p2)">起点 C0 = ${acLate0.toFixed(1)}</text>
+          <text x="${pad.l + pw / 2}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--ink-muted)">产业总产量 Q (外部规模经济)</text>
+          <text x="14" y="${pad.t + ph / 2}" transform="rotate(-90 14 ${pad.t + ph / 2})" text-anchor="middle" font-size="11" fill="var(--ink-muted)">平均成本 AC / 价格 P</text>
         `;
 
         el.querySelector("#sim7-kpis").innerHTML = `
-          <div class="kpi-card"><span class="kpi-label">既有中心現行成本 \\(P_1\\)</span><span class="kpi-num">${acIncAtQ.toFixed(1)}</span></div>
-          <div class="kpi-card"><span class="kpi-label">後進國初始成本 \\(C_0\\)</span><span class="kpi-num">${acLate0.toFixed(1)}</span></div>
-          <div class="kpi-card"><span class="kpi-label">後進國滿載潛在成本</span><span class="kpi-num">${acLateAtQ.toFixed(1)}</span></div>
-          <div class="kpi-card"><span class="kpi-label">市場競爭結果</span><span class="kpi-num" style="color:${lockedIn ? "var(--warn)" : "var(--good)"}">${lockedIn ? "歷史路徑鎖定" : "後進國成功接棒"}</span></div>
+          <div class="kpi-card"><span class="kpi-label">既有中心现行成本 \\(P_1\\)</span><span class="kpi-num">${acIncAtQ.toFixed(1)}</span></div>
+          <div class="kpi-card"><span class="kpi-label">后进国初始成本 \\(C_0\\)</span><span class="kpi-num">${acLate0.toFixed(1)}</span></div>
+          <div class="kpi-card"><span class="kpi-label">后进国满载潜在成本</span><span class="kpi-num">${acLateAtQ.toFixed(1)}</span></div>
+          <div class="kpi-card"><span class="kpi-label">市场竞争结果</span><span class="kpi-num" style="color:${lockedIn ? "var(--warn)" : "var(--good)"}">${lockedIn ? "历史路径锁定" : "后进国成功接棒"}</span></div>
         `;
         el.querySelector("#sim7-ins").innerHTML =
           lockedIn
-            ? `<strong>模型解讀：</strong>雖然後進國在相同產量下擁有更低的潛在成本（\\(${acLateAtQ.toFixed(1)} < ${acIncAtQ.toFixed(1)}\\)），但由於既有中心憑藉先發產業聚落優勢已將現價壓低至 \\(${acIncAtQ.toFixed(1)}\\)，低於後進國最初產量為零時的入門成本 \\(${acLate0.toFixed(1)}\\)，導致自由貿易下出現「歷史鎖定」——甚至可能使整體貿易福利低於各自閉關自守的理論特例。`
-            : `<strong>模型解讀：</strong>當後進國要素成本優勢夠大（或既有中心市場規模較小）使得入門成本 \\(${acLate0.toFixed(1)} \\le ${acIncAtQ.toFixed(1)}\\)，新聚落就能成功取代舊中心並進一步壓低世界價格！`;
+            ? `<strong>模型解读：</strong>虽然后进国在相同产量下拥有更低的潜在成本（\\(${acLateAtQ.toFixed(1)} < ${acIncAtQ.toFixed(1)}\\)），但由于既有中心凭借先发产业聚落优势已将现价压低至 \\(${acIncAtQ.toFixed(1)}\\)，低于后进国最初产量为零时的入门成本 \\(${acLate0.toFixed(1)}\\)，导致自由贸易下出现「历史锁定」——甚至可能使整体贸易福利低于各自闭关自守的理论特例。`
+            : `<strong>模型解读：</strong>当后进国要素成本优势够大（或既有中心市场规模较小）使得入门成本 \\(${acLate0.toFixed(1)} \\le ${acIncAtQ.toFixed(1)}\\)，新聚落就能成功取代旧中心并进一步压低世界价格！`;
         applyMath(el);
       }
       el.querySelectorAll("input").forEach((i) => i.addEventListener("input", update));
@@ -569,8 +569,8 @@
 
   // Ch. 8: Monopolistic Competition CC-PP Market Integration
   window.INTL_SIMULATORS[8] = {
-    title: "獨占性競爭貿易模型：CC–PP 均衡與市場整合效應",
-    subtitle: "擴大整合市場總銷售量 S，觀察產業內廠商數目 n 如何上升、產品價格 P 如何下降，消費者雙重獲利",
+    title: "垄断竞争贸易模型：CC–PP 均衡与市场整合效应",
+    subtitle: "扩大整合市场总销售量 S，观察产业内企业数目 n 如何上升、产品价格 P 如何下降，消费者双重获利",
     render(el) {
       let S = 900, F = 100;
       el.innerHTML = `
@@ -580,8 +580,8 @@
             <div class="sim-kpis" id="sim8-kpis"></div>
           </div>
           <div class="sim-controls">
-            ${sliderHtml("s8-S", "整合後市場規模 S (貿易開放擴張)", 400, 2400, 100, S, "")}
-            ${sliderHtml("s8-F", "單一廠商固定成本 F", 50, 200, 10, F, "")}
+            ${sliderHtml("s8-S", "整合后市场规模 S (贸易开放扩张)", 400, 2400, 100, S, "")}
+            ${sliderHtml("s8-F", "单一企业固定成本 F", 50, 200, 10, F, "")}
             <div class="sim-insight" id="sim8-ins"></div>
           </div>
         </div>
@@ -620,17 +620,17 @@
           <text x="${sx(22)}" y="${sy(c + 1 / (b * 22)) + 15}" font-size="11.5" font-weight="800" fill="var(--p2)">PP (P = c + 1/(bn))</text>
           <circle cx="${sx(nEq)}" cy="${sy(pEq)}" r="6" fill="var(--good)" />
           <text x="${sx(nEq) + 8}" y="${sy(pEq) - 8}" font-size="11" font-weight="800" fill="var(--ink)">n* = ${nEq.toFixed(1)}, P* = ${pEq.toFixed(1)}</text>
-          <text x="${pad.l + pw / 2}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--ink-muted)">廠商／差異化產品數目 n</text>
-          <text x="14" y="${pad.t + ph / 2}" transform="rotate(-90 14 ${pad.t + ph / 2})" text-anchor="middle" font-size="11" fill="var(--ink-muted)">價格 P 與平均成本 AC</text>
+          <text x="${pad.l + pw / 2}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--ink-muted)">企业／差异化产品数目 n</text>
+          <text x="14" y="${pad.t + ph / 2}" transform="rotate(-90 14 ${pad.t + ph / 2})" text-anchor="middle" font-size="11" fill="var(--ink-muted)">价格 P 与平均成本 AC</text>
         `;
 
         el.querySelector("#sim8-kpis").innerHTML = `
-          <div class="kpi-card"><span class="kpi-label">均衡產品多樣性 \\(n^*\\)</span><span class="kpi-num">${nEq.toFixed(1)} 家</span></div>
-          <div class="kpi-card"><span class="kpi-label">均衡產品價格 \\(P^*\\)</span><span class="kpi-num">${pEq.toFixed(2)}</span></div>
-          <div class="kpi-card"><span class="kpi-label">價格加成 \\(P^* - c\\)</span><span class="kpi-num">${(pEq - c).toFixed(2)}</span></div>
+          <div class="kpi-card"><span class="kpi-label">均衡产品多样性 \\(n^*\\)</span><span class="kpi-num">${nEq.toFixed(1)} 家</span></div>
+          <div class="kpi-card"><span class="kpi-label">均衡产品价格 \\(P^*\\)</span><span class="kpi-num">${pEq.toFixed(2)}</span></div>
+          <div class="kpi-card"><span class="kpi-label">价格加成 \\(P^* - c\\)</span><span class="kpi-num">${(pEq - c).toFixed(2)}</span></div>
         `;
         el.querySelector("#sim8-ins").innerHTML =
-          `<strong>模型解讀：</strong>當兩國透過貿易整合成規模 \\(S = ${S}\\) 的單一市場，\\(CC\\) 曲線順時針下移，均衡產品種類增至 \\(n^* = ${nEq.toFixed(1)}\\) 種，同時更激烈的競爭壓低加成使價格降至 \\(P^* = ${pEq.toFixed(2)}\\)！此外，在梅里茲異質廠商模型中，貿易更將淘汰低生產力廠商、讓高生產力廠商擴張出口。`;
+          `<strong>模型解读：</strong>当两国通过贸易整合成规模 \\(S = ${S}\\) 的单一市场，\\(CC\\) 曲线顺时针下移，均衡产品种类增至 \\(n^* = ${nEq.toFixed(1)}\\) 种，同时更激烈的竞争压低加成使价格降至 \\(P^* = ${pEq.toFixed(2)}\\)！此外，在梅利茨异质企业模型中，贸易更将淘汰低生产力企业、让高生产力企业扩张出口。`;
         applyMath(el);
       }
       el.querySelectorAll("input").forEach((i) => i.addEventListener("input", update));
