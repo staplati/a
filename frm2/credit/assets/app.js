@@ -144,13 +144,13 @@
       '<div class="overview-wrap">' +
       '<div class="overview-hero">' +
       '<div class="hero-kicker">FRM Part II · Book 2 · Credit Risk Measurement and Management</div>' +
-      '<h1>信用风险——学习路线图</h1>' +
+      '<h1>信用风险</h1>' +
       '<p class="hero-desc"><strong>科目定位与考试权重：</strong>《信用风险计量与管理》是 FRM Part II 的核心支柱科目之一（对应 Book 2），在二级考试全部 80 道单选题中占权重约 <strong>20%</strong>（约 16 题），覆盖全部 23 个 Reading（R19 至 R41）。从单笔贷款的预期损失（EL）、非预期损失（UL）与经济资本，到违约概率估计、Credit VaR、组合相关性建模，再到 CDS 等信用衍生品、交易对手信用风险（CCR）、净额结算、保证金协议（CSA）、中央对手方清算（CCP）、未来敞口（PFE/EPE）、CVA/错向风险、压力测试，最终延伸至 CDO 与资产证券化（ABS/MBS）的现金流瀑布，构成了现代金融机构信用风险管理最完整的知识闭环。</p>' +
       '<p class="hero-desc"><strong>四大模块脉络与命题特点：</strong>Part 1（R19-24）夯实信用风险基础、三道防线治理、EL/UL/RAROC、银行资本结构与 Merton/KMV 结构模型及信用评级评分框架；Part 2（R25-30）深入零售信用评分与 CAP/AR、主权国家风险溢价、违约强度与真实/风险中性违约概率、CreditMetrics 与 Credit VaR、Vasicek 单因子及组合尾部风险；Part 3（R31-36）覆盖 CDS/TRS/CDO 衍生品定价、OTC 与清算机制、CCR、双边净额结算与交易压缩、保证金追缴与 CCP 违约瀑布；Part 4（R37-41）聚焦利率互换/交叉货币互换/期权 PFE 与 EPE/EEPE、CVA/DVA/错向风险、敞口压力测试以及 CDO 分层与 MBS 早偿（CPR/SMM/PSA/WAL）。考试风格<strong>定性定量并重</strong>，计算题密度高且概念陷阱密集。</p>' +
       '</div>' +
 
       '<section class="overview-section">' +
-      '<h2>三条系统学习路线建议（按备考目标选择）</h2>' +
+      '<h2>详细学习路线</h2>' +
       '<div class="roadmap-tracks">' +
       '<div class="track-card" style="border-top-color:#4F46E5"><h3>路线 A：系统全景通关路线（推荐首轮）</h3><p>按教材顺序循序推进：Part 1 信用基础与评级（R19-24） / Part 2 零售、主权、PD 与组合（R25-30） / Part 3 衍生品、CCR 与清算（R31-36） / Part 4 未来敞口、CVA 与证券化（R37-41），每章搭配互动模拟器与全部自测题。</p></div>' +
       '<div class="track-card" style="border-top-color:#D97706"><h3>路线 B：高频定量计算冲刺路线</h3><p>直击核心计算考点：R21 EL/UL/RAROC / R22-23 Merton 与 KMV 违约距离 / R27 违约强度与风险中性 PD / R28 Credit VaR / R29-30 Vasicek 与 UL 贡献 / R31 CDS 定价 / R34-35 净额与保证金 / R37 PFE 与 EEPE / R38 CVA 与 DVA / R40-41 CDO 分层与 MBS WAL。</p></div>' +
@@ -333,7 +333,7 @@
         '<div id="simMount"></div></div></section>' : '') +
 
       '<section class="ch-block"><h2 class="block-title">考纲模块精讲与核心图表</h2>' + secHtml + '</section>' +
-      (eqHtml ? '<section class="ch-block"><h2 class="block-title">核心公式与规则（KaTeX）</h2><div class="eq-grid">' + eqHtml + '</div></section>' : '') +
+      (eqHtml ? '<section class="ch-block"><h2 class="block-title">核心公式与规则</h2><div class="eq-grid">' + eqHtml + '</div></section>' : '') +
       (mythHtml ? '<section class="ch-block"><h2 class="block-title">高频陷阱与误区排雷</h2><div class="myth-grid">' + mythHtml + '</div></section>' : '') +
       (termHtml ? '<section class="ch-block"><h2 class="block-title">关键术语闪卡</h2><div class="terms-grid">' + termHtml + '</div></section>' : '') +
 
@@ -448,7 +448,7 @@
             '<div class="eq-meaning">' + fmtRich(eq.meaning) + '</div></div>';
         }).join("") + '</div>';
     }).join("");
-    openModal("全书核心公式汇总表（KaTeX）", body);
+    openModal("全书核心公式汇总表", body);
   }
 
   function openGlossaryModal() {
@@ -461,7 +461,7 @@
             '<div style="font-size:0.84rem;margin-top:3px;color:var(--ink-muted)">' + fmtRich(t.def) + '</div></div>';
         }).join("") + '</div>';
     }).join("");
-    openModal("信用风险计量与管理核心术语中英对照表", body);
+    openModal("信用风险词汇表", body);
   }
 
   function navigate(target) {

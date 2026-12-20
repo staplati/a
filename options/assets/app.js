@@ -187,10 +187,9 @@
         <div class="topbar-left">
           <button class="icon-btn" id="btn-toggle-sidebar" title="展开或收起章节目录">☰ 目录</button>
           <button class="brand-btn" id="btn-brand">
-            <span class="brand-mark">OF</span>
+            <span class="brand-mark">OP</span>
             <span>
               <span class="brand-title">期权、期货及其他衍生产品</span>
-              <span class="brand-sub">John C. Hull · 全 37 章互动精解</span>
             </span>
           </button>
         </div>
@@ -249,33 +248,29 @@
       <div class="overview-wrap">
         <div class="overview-hero">
           <div class="hero-kicker">John C. Hull · Options, Futures, and Other Derivatives (11th Edition)</div>
-          <h1>期权、期货及其他衍生产品——全局地图与学习路线</h1>
+          <h1>期权、期货及其他衍生产品</h1>
           <p class="hero-desc"><strong>学科定位与核心逻辑：</strong>被誉为金融工程“圣经”的《期权、期货及其他衍生产品》系统搭建了现代衍生品定价、风险管理与定量金融的完整大厦。全书围绕<strong>无套利定价原则（No-Arbitrage Pricing）</strong>与<strong>风险中性估值（Risk-Neutral Valuation）</strong>两大支柱展开：前半部从远期、期货、利率与互换出发，建立持有成本与贴现现金流直觉；中段切入期权市场机制、二叉树、随机微积分（伊藤引理）与布莱克-斯科尔斯-默顿（BSM）微分方程，打通希腊字母动态对冲；后半部深入波动率微笑、数值方法、VaR/ES、信用衍生品、奇异期权、鞅测度变换以及利率期限结构模型，并以能源大宗商品、实物期权与历史重大亏损案例收束。</p>
           <p class="hero-desc"><strong>六大篇章脉络：</strong><strong>第一篇（Ch. 1–7）</strong>衍生品基础、期货与互换 → <strong>第二篇（Ch. 8–13）</strong>证券化、XVA 与期权基础 → <strong>第三篇（Ch. 14–19）</strong>随机微积分、BSM 模型与希腊字母 → <strong>第四篇（Ch. 20–25）</strong>波动率、数值方法、VaR 与信用风险 → <strong>第五篇（Ch. 26–31）</strong>奇异期权、鞅测度与利率衍生品 → <strong>第六篇（Ch. 32–37）</strong>无套利利率模型、商品衍生品、实物期权与重大亏损复盘。</p>
         </div>
 
         <section class="overview-section">
-          <h2>四条系统学习路径（按目标与基础自由切入）</h2>
+          <h2>详细学习路线</h2>
           <div class="roadmap-tracks">
             <div class="track-card" style="border-top-color:var(--p1)">
               <h3>路径一：零基础全景系统通关（推荐首轮）</h3>
               <p>循序渐进打通全部 37 章：先掌握远期、期货、对冲、零息利率曲线与互换（Ch. 1–7），再理解证券化与期权机制（Ch. 8–13），随后攻克随机微积分与 BSM 核心体系（Ch. 14–19），最后拓展至数值计算、风控、奇异期权与利率模型（Ch. 20–37）。每章按“因果链 → 互动模拟 → 展开小节精讲 → 核心公式 → 自我检测（全套课后题）”推进。</p>
-              <button class="track-jump-btn" data-ch="1">从第 1 章开始 →</button>
             </div>
             <div class="track-card" style="border-top-color:var(--p3)">
               <h3>路径二：期权定价与希腊字母交易实战</h3>
               <p>聚焦衍生品交易台与期权量化核心：从期权上下界、平价公式与多腿策略（Ch. 10–12）出发，通过 CRR 二叉树（Ch. 13）过渡到伊藤引理与 BSM 模型（Ch. 14–15），掌握股指/外汇/期货期权变体（Ch. 17–18），重点钻研 \\(\\Delta, \\Gamma, \\nu, \\Theta, \\rho\\) 动态对冲（Ch. 19）、波动率微笑（Ch. 20）与奇异期权（Ch. 26）。</p>
-              <button class="track-jump-btn" data-ch="10">直奔第 10 章期权专题 →</button>
             </div>
             <div class="track-card" style="border-top-color:var(--p4)">
               <h3>路径三：风险管理、FRM 考点与信用衍生品</h3>
               <p>面向银行风控、市场风险与信用风险从业者：串联中央对手方 CCP 保证金（Ch. 2）、基差与最小方差对冲（Ch. 3）、证券化与金融危机（Ch. 8）、XVA 估值调整（Ch. 9），深挖 VaR 与期望亏空 ES（Ch. 22）、EWMA/GARCH 波动率建模（Ch. 23）、默顿违约模型与 CDS/CDO（Ch. 24–25），并以历史亏损教训（Ch. 37）收尾。</p>
-              <button class="track-jump-btn" data-ch="22">直奔第 22 章风控专题 →</button>
             </div>
             <div class="track-card" style="border-top-color:var(--p6)">
               <h3>路径四：利率期限结构建模与公式速通</h3>
               <p>适合金融工程进阶与考前总复习：打开顶部「📐 公式总表」集中浏览全书 ${eqCount} 条 KaTeX 核心公式，点击紫色星标按钮调用 <strong>AI 精讲公式推导与算例</strong>；重点贯通鞅与计价单位变换（Ch. 28）、Black 利率期权标准模型（Ch. 29）、凸性/双币种调整（Ch. 30）、Vasicek/CIR 均衡模型（Ch. 31）以及 Hull-White 与 LMM（Ch. 32–33）。</p>
-              <button class="track-jump-btn" data-open-formulas="1">打开全书公式总表 →</button>
             </div>
           </div>
         </section>
@@ -365,7 +360,7 @@
 
     const figGalleryHtml = allChFigs.length
       ? `<section class="section-block">
-          <h2 class="block-heading">🖼️ 本章原书图示精选 <span class="sub-hint">截取自原书 PDF，点击可放大对照（共 ${allChFigs.length} 幅）</span></h2>
+          <h2 class="block-heading">🖼️ 本章原书图示精选</h2>
           <div class="fig-gallery-grid">
             ${allChFigs
               .map(
@@ -479,14 +474,14 @@
         </div>
 
         <section class="section-block">
-          <h2 class="block-heading">🔗 核心因果传导链 <span class="sub-hint">从定价前提、无套利推导到市场均衡</span></h2>
+          <h2 class="block-heading">🔗 核心因果传导链</h2>
           <div class="causal-chain">${causalHtml}</div>
         </section>
 
         ${
           sim
             ? `<section class="section-block">
-                <h2 class="block-heading">🎛️ 互动式视觉模拟实验室 <span class="sub-hint">拖动参数滑杆，实时观察定价、收益与风险变化</span></h2>
+                <h2 class="block-heading">🎛️ 互动式视觉模拟实验室</h2>
                 <div class="sim-panel">
                   <div class="sim-header">
                     <div>
@@ -503,7 +498,6 @@
         <section class="section-block">
           <h2 class="block-heading">
             <span>📖 章节系统精讲</span>
-            <span class="sub-hint">全部小节已展开，点击紫色星标可调用 AI 精讲</span>
           </h2>
           <div id="sections-list">${sectionsHtml}</div>
         </section>
@@ -513,7 +507,7 @@
         ${
           eqHtml
             ? `<section class="section-block">
-                <h2 class="block-heading">📐 核心公式与直觉解读 <span class="sub-hint">KaTeX 高清渲染，对照原书符号体系</span></h2>
+                <h2 class="block-heading">📐 核心公式与直觉解读</h2>
                 <div class="eq-grid">${eqHtml}</div>
               </section>`
             : ""
@@ -529,7 +523,7 @@
         }
 
         <section class="section-block">
-          <h2 class="block-heading">🃏 核心名词记忆卡 <span class="sub-hint">点击卡片翻面查看通俗定义</span></h2>
+          <h2 class="block-heading">🃏 核心名词记忆卡</h2>
           <div class="terms-grid">${termsHtml}</div>
         </section>
 
@@ -642,7 +636,7 @@
         <div class="modal-backdrop" id="modal-backdrop">
           <div class="modal-box" style="max-width:900px">
             <div class="modal-head">
-              <h2>📖 衍生品双语词汇表（共 ${rows.length} 条）</h2>
+              <h2>📖 衍生品词汇表（共 ${rows.length} 条）</h2>
               <button class="modal-close" id="btn-close-modal">关闭 (Esc)</button>
             </div>
             <div class="modal-body">

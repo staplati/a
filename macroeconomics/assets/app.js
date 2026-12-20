@@ -155,10 +155,9 @@
         <div class="topbar-left">
           <button class="icon-btn" id="btn-toggle-sidebar" title="切换章节目录">☰ 目录</button>
           <button class="brand-btn" id="btn-brand">
-            <span class="brand-mark">M</span>
+            <span class="brand-mark">ME</span>
             <span>
               <span class="brand-title">宏观经济学</span>
-              <span class="brand-sub">Charles I. Jones · 全 21 章互动精解</span>
             </span>
           </button>
         </div>
@@ -211,7 +210,7 @@
       <div class="overview-wrap">
         <section class="overview-hero">
           <div class="hero-kicker">Charles I. Jones · Macroeconomics (6th Edition)</div>
-          <h1>宏观经济学——学习路线图</h1>
+          <h1>宏观经济学</h1>
           <p class="hero-desc">
             宏观经济学研究的是整个国民经济的运行规律与长期命运：为什么有些国家在短短几十年内实现了十倍以上的财富跃升，而另一些国家却长期陷入停滞？为什么在短期内经济会突然跌入衰退、失业率飙升，又该如何理解通货膨胀、汇率剧变与央行加息降息的连锁传导？它把亿万家庭、企业与政府的互动压缩为一套清晰可推演的“总量语言”，帮助我们在纷繁的财经数据与新闻噪声背后，看清真正的因果机制。
           </p>
@@ -221,8 +220,8 @@
         </section>
 
         <section class="overview-section">
-          <h2>详细学习路径</h2>
-          <p class="overview-section-sub">点击左上角「☰ 目录」可随时跳转任意章节；也可依据你的基础与目标，按以下四条结构化学习路径循序推进。</p>
+          <h2>详细学习路线</h2>
+          <p class="overview-section-sub">依据你的基础与目标，按以下结构化学习路径循序推进。</p>
           <div class="roadmap-tracks">
             <div class="track-card t1">
               <div class="track-badge">路线 A · 零基础全景通关</div>

@@ -151,13 +151,13 @@
       '<div class="overview-wrap">' +
       '<div class="overview-hero">' +
       '<div class="hero-kicker">FRM Part II · Book 5 · Risk Management and Investment Management &amp; Current Issues</div>' +
-      '<h1>投资管理——学习路线图</h1>' +
+      '<h1>投资管理</h1>' +
       '<p class="hero-desc"><strong>科目定位与考试权重：</strong>《风险管理与投资管理》与《金融市场当前热点》合订为 FRM Part II 的 <strong>Book 5</strong>（R85 至 R104，共 20 个 Reading）。在二级考试全部 80 道单选题中，投资管理约占 <strong>15%</strong>（约 12 题），金融市场当前热点约占 <strong>10%</strong>（约 8 题），合计占二级总权重约 <strong>25%</strong>（约 20 题）。前半部打通因子投资、组合优化、VaR 分解、风险预算、业绩评估及对冲基金尽调的量化与实务体系；后半部聚焦 2023 银行危机、AI/GenAI、新兴市场利率风险、反通胀政策、私募信贷、财政货币稳定区间、加密资产监管与数字韧性等全球前沿议题。</p>' +
       '<p class="hero-desc"><strong>四大模块脉络与命题特点：</strong>Part 1（R85-88）建立因子定价与组合构建框架；Part 2（R89-92）主攻组合 VaR 分解、SaR、风险预算与业绩评估计算（<strong>全场计算题最密集区域</strong>）；Part 3（R93-95）剖析对冲基金风险特征、尽职调查红旗与 Form ADV 欺诈预测，并补充了题库高频延伸考点（非流动性资产、MDS 压力测试、基金流动性管理工具、私募股权 TVPI/PME 与麦道夫案例）；Part 4（R96-104）为当年最新政策与前沿报告阅读，重在精准把握概念机制、对比维度与监管工具。考试风格兼顾<strong>定量推导</strong>与<strong>定性辨析</strong>，本站已将原书与题库练习全部归类整合至对应章节。</p>' +
       '</div>' +
 
       '<section class="overview-section">' +
-      '<h2>三条系统学习路线建议（按备考目标选择）</h2>' +
+      '<h2>详细学习路线</h2>' +
       '<div class="roadmap-tracks">' +
       '<div class="track-card" style="border-top-color:#4F46E5"><h3>路线 A：系统全景通关路线（推荐首轮）</h3><p>按教材顺序推进：Part 1 因子理论、异象与组合构建（R85-88） / Part 2 组合风险、预算与业绩评估（R89-92） / Part 3 对冲基金、尽职调查与欺诈预测（R93-95） / Part 4 金融市场前沿热点（R96-104），每章结合互动模拟器与全部自测题巩固。</p></div>' +
       '<div class="track-card" style="border-top-color:#0D9488"><h3>路线 B：投资管理高频计算冲刺路线</h3><p>直击二级核心计算题：R85 CAPM 与随机折现因子（SDF） / R86-87 Fama-French 三因子、Alpha 基准与 Grinold 定律 / R88 风险厌恶系数与无交易区间 / R89 MVaR、IVaR 与 CVaR / R90 盈余在险价值（SaR）与经理权重预算 / R92 DWR、TWR、Sharpe、Treynor、Jensen、IR、\\(M^2\\) 与 Brinson 业绩归因。</p></div>' +
@@ -340,7 +340,7 @@
         '<div id="simMount"></div></div></section>' : '') +
 
       '<section class="ch-block"><h2 class="block-title">考纲模块精讲与核心图表</h2>' + secHtml + '</section>' +
-      (eqHtml ? '<section class="ch-block"><h2 class="block-title">核心公式与规则（KaTeX）</h2><div class="eq-grid">' + eqHtml + '</div></section>' : '') +
+      (eqHtml ? '<section class="ch-block"><h2 class="block-title">核心公式与规则</h2><div class="eq-grid">' + eqHtml + '</div></section>' : '') +
       (mythHtml ? '<section class="ch-block"><h2 class="block-title">高频陷阱与误区排雷</h2><div class="myth-grid">' + mythHtml + '</div></section>' : '') +
       (termHtml ? '<section class="ch-block"><h2 class="block-title">关键术语闪卡</h2><div class="terms-grid">' + termHtml + '</div></section>' : '') +
 
@@ -455,7 +455,7 @@
             '<div class="eq-meaning">' + fmtRich(eq.meaning) + '</div></div>';
         }).join("") + '</div>';
     }).join("");
-    openModal("全书核心公式汇总表（KaTeX）", body);
+    openModal("全书核心公式汇总表", body);
   }
 
   function openGlossaryModal() {
@@ -468,7 +468,7 @@
             '<div style="font-size:0.84rem;margin-top:3px;color:var(--ink-muted)">' + fmtRich(t.def) + '</div></div>';
         }).join("") + '</div>';
     }).join("");
-    openModal("投资管理与金融市场热点核心术语中英对照表", body);
+    openModal("投资管理词汇表", body);
   }
 
   function navigate(target) {

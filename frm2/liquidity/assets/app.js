@@ -144,13 +144,13 @@
       '<div class="overview-wrap">' +
       '<div class="overview-hero">' +
       '<div class="hero-kicker">FRM Part II · Book 4 · Liquidity and Treasury Risk Measurement and Management</div>' +
-      '<h1>流动性风险——学习路线图</h1>' +
+      '<h1>流动性风险</h1>' +
       '<p class="hero-desc"><strong>科目定位与考试权重：</strong>《流动性与资金风险计量及管理》是 GARP 自 2020 年起在 FRM Part II 中单列的五大核心科目之一（对应 Book 4），在二级考试全部 80 道单选题中占权重约 <strong>15%</strong>（约 12 题），覆盖全部 19 个 Reading（R66 至 R84）。2007-2009 全球金融危机以及 2023 年硅谷银行事件反复证明：即便资本充足、资产账面大于负债，一旦短期融资冻结或遭遇集中挤兑，流动性枯竭同样可以迅速击穿一家金融机构。本科目紧扣商业银行司库（Treasury）、资产负债管理（ALM）以及巴塞尔 III 监管实务，是二级中实务关联度极高、最容易通过体系化理解拉开分差的板块。</p>' +
       '<p class="hero-desc"><strong>四大模块脉络与命题特点：</strong>Part 1（R66-70）夯实交易与融资流动性、杠杆效应、EWI 早期预警、证券期限策略与净流动性头寸框架；Part 2（R71-76）聚焦日间流动性监控、现金流期限结构（TSECCF/TSLe/TSAA）、交易商银行挤兑传导、压力测试报告与应急融资计划（CFP）；Part 3（R77-80）深入存款边际定价、非存款融资与 WACC、回购机制与特殊利差以及流动性转移定价（LTP）；Part 4（R81-84）拓展至全球美元短缺与央行互换网络、抛补利率平价（CIP）与跨货币基差、利率敏感/久期缺口以及非流动性资产回报偏差。考试风格兼顾<strong>定性与定量</strong>：定性题重点考查风险传导机制、三道防线治理、监管准则与经典危机案例；定量题高频聚焦清算成本与 LVaR、LCR/NSFR、净流动性与资金结构法、存款 MCR 与 WACC、回购结算价与特殊利差、LTP 或有费用、CIP 远期点数及 IS/久期缺口计算。</p>' +
       '</div>' +
 
       '<section class="overview-section">' +
-      '<h2>三条系统学习路线建议（按备考目标选择）</h2>' +
+      '<h2>详细学习路线</h2>' +
       '<div class="roadmap-tracks">' +
       '<div class="track-card" style="border-top-color:#4F46E5"><h3>路线 A：零基础全景通关路线（推荐首轮）</h3><p>循序打通 Part 1 概念与工具底座（R66-70） -&gt; Part 2 监控报告与危机压测（R71-76） -&gt; Part 3 负债定价与回购/LTP（R77-80） -&gt; Part 4 国际流动性、ALM 缺口与非流动资产（R81-84），每章配套互动模拟器与自测题库。</p></div>' +
       '<div class="track-card" style="border-top-color:#D97706"><h3>路线 B：定量计算高分突破路线</h3><p>直击试卷高频计算点：R66 清算成本/LVaR/NSFR -&gt; R67 杠杆效应/经济资产负债表/多日平仓调整 -&gt; R69 税后收益与 TEY -&gt; R70 净流动性与资金结构法 -&gt; R72 TSECCF/TSLe -&gt; R74 压力资产缓冲 -&gt; R77-78 边际成本/AFG/WACC/资金池门槛率 -&gt; R79 回购与特殊利差 -&gt; R80 LTP/WAL/或有费用 -&gt; R82-83 CIP/IS 与久期缺口。</p></div>' +
@@ -333,7 +333,7 @@
         '<div id="simMount"></div></div></section>' : '') +
 
       '<section class="ch-block"><h2 class="block-title">考纲模块精讲与核心图表</h2>' + secHtml + '</section>' +
-      (eqHtml ? '<section class="ch-block"><h2 class="block-title">核心公式与规则（KaTeX）</h2><div class="eq-grid">' + eqHtml + '</div></section>' : '') +
+      (eqHtml ? '<section class="ch-block"><h2 class="block-title">核心公式与规则</h2><div class="eq-grid">' + eqHtml + '</div></section>' : '') +
       (mythHtml ? '<section class="ch-block"><h2 class="block-title">高频陷阱与误区排雷</h2><div class="myth-grid">' + mythHtml + '</div></section>' : '') +
       (termHtml ? '<section class="ch-block"><h2 class="block-title">关键术语闪卡</h2><div class="terms-grid">' + termHtml + '</div></section>' : '') +
 
@@ -448,7 +448,7 @@
             '<div class="eq-meaning">' + fmtRich(eq.meaning) + '</div></div>';
         }).join("") + '</div>';
     }).join("");
-    openModal("全书核心公式汇总表（KaTeX）", body);
+    openModal("全书核心公式汇总表", body);
   }
 
   function openGlossaryModal() {
@@ -461,7 +461,7 @@
             '<div style="font-size:0.84rem;margin-top:3px;color:var(--ink-muted)">' + fmtRich(t.def) + '</div></div>';
         }).join("") + '</div>';
     }).join("");
-    openModal("流动性与资金风险核心术语中英对照表", body);
+    openModal("流动性风险词汇表", body);
   }
 
   function navigate(target) {

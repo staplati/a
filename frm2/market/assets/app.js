@@ -144,13 +144,13 @@
       '<div class="overview-wrap">' +
       '<div class="overview-hero">' +
       '<div class="hero-kicker">FRM Part II · Book 1 · Market Risk Measurement and Management</div>' +
-      '<h1>市场风险——学习路线图</h1>' +
+      '<h1>市场风险</h1>' +
       '<p class="hero-desc"><strong>科目定位与考试权重：</strong>《市场风险计量与管理》是 FRM Part II 五大核心科目之首（对应 Book 1），在二级考试全部 80 道单选题中占权重约 <strong>20%</strong>（约 16 题），覆盖全部 18 个 Reading（R1 至 R18）。本科目承接一级 VaR 与衍生品定价基础，面向投行交易台、市场风险管理部门与监管资本合规实务，系统升级至极端尾部风险、模型全生命周期验证、多资产相关性与 Copula、固定收益无套利期限结构模型以及《交易账簿基本审查》（FRTB）。因知识点逻辑严密、计算套路清晰，是二级考试中得分确定性最高、最适合打牢基本盘的板块。</p>' +
       '<p class="hero-desc"><strong>四大模块脉络与命题特点：</strong>Part 1（R1-3）从 VaR/ES 计量与 Q-Q 图出发，拓展至时间/波动率/相关性加权历史模拟及极值理论（GEV/POT）；Part 2（R4-7）聚焦失败率与 Kupiec 超限回测、巴塞尔红黄绿区、固定收益 VaR 映射、BHC 模型验证与概率积分变换（PIT）；Part 3（R8-13）深入相关性风险与互换/双币种期权、均值复归实证规律、高斯 Copula、回归与反向回归对冲、无套利利率二叉树及詹森不等式凸性分解；Part 4（R14-18）落地于单/多因子期限结构模型（Model 1-3、Ho-Lee、Vasicek、CIR、对数正态、Gauss+）、波动率微笑/假笑/皱眉与 FRTB 监管新规。考试风格兼顾<strong>定量与定性</strong>：定量题高频考查正态/对数正态 VaR 与 ES 切片、POT 参数、二项分布回测检验、三种固收映射与回归对冲、二叉树期权定价、Vasicek/Gauss+ 预测与半衰期、隐含波动率插值；定性题重点辨析模型假设、误设图形、危机案例与 FRTB 双轨资本边界。</p>' +
       '</div>' +
 
       '<section class="overview-section">' +
-      '<h2>三条系统学习路线建议（按备考目标选择）</h2>' +
+      '<h2>详细学习路线</h2>' +
       '<div class="roadmap-tracks">' +
       '<div class="track-card" style="border-top-color:#4F46E5"><h3>路线 A：零基础全景通关路线（推荐首轮）</h3><p>循序打通 Part 1（VaR/ES/非参/EVT，R1-3） -&gt; Part 2（超限回测/VaR 映射/验证/PIT，R4-7） -&gt; Part 3（相关性/Copula/回归对冲/二叉树/凸性，R8-13） -&gt; Part 4（单因子漂移与波动率模型/Gauss+/波动率微笑/FRTB，R14-18），每章结合互动模拟器与自测题库巩固。</p></div>' +
       '<div class="track-card" style="border-top-color:#D97706"><h3>路线 B：定量计算高分突破路线</h3><p>直击试卷高频计算模块：R1 正态与对数正态 VaR/ES 切片/标准误 -&gt; R2 时间与波动率加权 -&gt; R3 POT VaR/ES -&gt; R4 失败率 \\(z\\) 检验与 Kupiec \\(LR_{uc}\\) -&gt; R5 本金/久期/现金流映射与跟踪误差 -&gt; R8 相关性互换/方差协方差 VaR/联合违约 -&gt; R9 均值回归与一阶自相关 -&gt; R11 DV01 与单/双变量回归对冲 -&gt; R12 二叉树债券/期权/CMT 互换/OAS -&gt; R13 即期利率/詹森不等式凸性/风险溢价 -&gt; R14-16 利率树与半衰期 -&gt; R17 平价偏离与波动率曲面插值 -&gt; R18 ES 与流动性期限聚合。</p></div>' +
@@ -333,7 +333,7 @@
         '<div id="simMount"></div></div></section>' : '') +
 
       '<section class="ch-block"><h2 class="block-title">考纲模块精讲与核心图表</h2>' + secHtml + '</section>' +
-      (eqHtml ? '<section class="ch-block"><h2 class="block-title">核心公式与规则（KaTeX）</h2><div class="eq-grid">' + eqHtml + '</div></section>' : '') +
+      (eqHtml ? '<section class="ch-block"><h2 class="block-title">核心公式与规则</h2><div class="eq-grid">' + eqHtml + '</div></section>' : '') +
       (mythHtml ? '<section class="ch-block"><h2 class="block-title">高频陷阱与误区排雷</h2><div class="myth-grid">' + mythHtml + '</div></section>' : '') +
       (termHtml ? '<section class="ch-block"><h2 class="block-title">关键术语闪卡</h2><div class="terms-grid">' + termHtml + '</div></section>' : '') +
 
@@ -448,7 +448,7 @@
             '<div class="eq-meaning">' + fmtRich(eq.meaning) + '</div></div>';
         }).join("") + '</div>';
     }).join("");
-    openModal("全书核心公式汇总表（KaTeX）", body);
+    openModal("全书核心公式汇总表", body);
   }
 
   function openGlossaryModal() {
@@ -461,7 +461,7 @@
             '<div style="font-size:0.84rem;margin-top:3px;color:var(--ink-muted)">' + fmtRich(t.def) + '</div></div>';
         }).join("") + '</div>';
     }).join("");
-    openModal("市场风险计量与管理核心术语中英对照表", body);
+    openModal("市场风险词汇表", body);
   }
 
   function navigate(target) {

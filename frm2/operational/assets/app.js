@@ -146,13 +146,13 @@
       '<div class="overview-wrap">' +
       '<div class="overview-hero">' +
       '<div class="hero-kicker">FRM Part II · Book 3 · Operational Risk and Resilience</div>' +
-      '<h1>操作风险——学习路线图</h1>' +
+      '<h1>操作风险</h1>' +
       '<p class="hero-desc"><strong>科目定位与考试权重：</strong>《操作风险与弹性》（Operational Risk and Resilience）是 GARP FRM Part II 的五大核心科目之一（对应 Book 3），在二级考试全部 80 道单选题中占权重约 <strong>20%</strong>（约 16 题），涵盖 R42 至 R65 共 24 个 Reading。与市场风险、信用风险不同，操作风险源于不完善或失效的内部流程、人员、信息系统及外部事件，往往具有低频高损、显著肥尾且难以用常规金融衍生品直接对冲的特征；2008 年金融危机、“伦敦鲸”、Equifax 数据泄露以及近年云外包中断与反洗钱巨额罚单反复印证，操作失控与韧性不足足以在短时间内击穿银行资本与声誉，本科目是二级中知识覆盖最广、案例最密集且串联巴塞尔监管资本体系的核心板块。</p>' +
       '<p class="hero-desc" style="margin-bottom:0"><strong>四大模块脉络与命题特点：</strong>Part 1（R42-48）奠定操作风险治理、“三道防线”、风险识别分类（RCSA、故障树分析与 LDA 损失分布法）、风险报告与经营弹性（冲击容忍度与关键业务映射）框架；Part 2（R49-55）围绕网络安全治理与 Equifax/USAA/Capital One 判例、反洗钱与反恐融资合规（AML/CFT）、金融犯罪执法及第三方/云服务外包风险展开；Part 3（R56-61）深入模型风险管理（SR 11-7 与伦敦鲸/骑士资本/巴克莱案例）、宏观审慎压力测试（SCAP/CCAR/EBA）、RAROC 风险调整绩效评估、经济资本配置及 AI/机器学习风险；Part 4（R62-65）系统梳理《巴塞尔协议 I/II/III》资本监管演进、三大支柱、市场/信用/流动性监管比率（MRC、SVaR、CCB、LCR、NSFR）以及 2017 年巴塞尔 III 最终版改革与操作风险标准化计量法（SMA）。考试风格呈现<strong>定性为主、定量关键拉分</strong>的格局：定性题重点考查治理职责边界、监管原则与经典合规/网安/模型事故复盘；定量题高频聚焦故障树概率、LDA 复合损失、RAROC 与 ARAROC 门槛比较、Basel I 互换 CEM 与 Vasicek IRB、资本缓冲与杠杆率/NSFR、72.5% 输出下限及 SMA（BI/BIC/ILM）累进计算。</p>' +
       '</div>' +
 
       '<section class="overview-section">' +
-      '<h2>三条系统学习路线建议（按备考目标选择）</h2>' +
+      '<h2>详细学习路线</h2>' +
       '<div class="roadmap-tracks">' +
       '<div class="track-card" style="border-top-color:#4F46E5"><h3>路线 A：基础全景通关路线（推荐首轮）</h3><p>循序打通 R42-48 操作风险治理与弹性底座 -&gt; R49-55 网安/AML/外包案例群 -&gt; R56-61 模型/压测/RAROC -&gt; R62-65 巴塞尔资本全景体系，每章配齐模拟器与章末自我检测。</p></div>' +
       '<div class="track-card" style="border-top-color:#D97706"><h3>路线 B：定量计算高分突破路线</h3><p>直击试卷高频分值定量计算模块：R45 故障树 &amp; LDA 复合分布 -&gt; R59 RAROC / Hurdle Rate / ARAROC -&gt; R62 Basel I CEM 互换、Vasicek IRB 与 BIA 负年剔除 -&gt; R63 MRC/SVaR、CCB 分红锁定、杠杆率与 NSFR -&gt; R64-65 72.5% 下限与 SMA 累进计算。</p></div>' +
@@ -328,7 +328,7 @@
         '<div id="simMount"></div></div></section>' : '') +
 
       '<section class="ch-block"><h2 class="block-title">考纲模块精讲与核心图表</h2>' + secHtml + '</section>' +
-      (eqHtml ? '<section class="ch-block"><h2 class="block-title">核心公式与规则（KaTeX）</h2><div class="eq-grid">' + eqHtml + '</div></section>' : '') +
+      (eqHtml ? '<section class="ch-block"><h2 class="block-title">核心公式与规则</h2><div class="eq-grid">' + eqHtml + '</div></section>' : '') +
       (mythHtml ? '<section class="ch-block"><h2 class="block-title">高频陷阱与误区排雷</h2><div class="myth-grid">' + mythHtml + '</div></section>' : '') +
       (termHtml ? '<section class="ch-block"><h2 class="block-title">关键术语闪卡</h2><div class="terms-grid">' + termHtml + '</div></section>' : '') +
 
@@ -437,7 +437,7 @@
             '<div class="eq-meaning">' + escHtml(eq.meaning) + '</div></div>';
         }).join("") + '</div>';
     }).join("");
-    openModal("全书核心公式汇总表（KaTeX）", body);
+    openModal("全书核心公式汇总表", body);
   }
 
   function openGlossaryModal() {
@@ -450,7 +450,7 @@
             '<div style="font-size:0.84rem;margin-top:3px;color:var(--ink-muted)">' + escHtml(t.def) + '</div></div>';
         }).join("") + '</div>';
     }).join("");
-    openModal("操作风险核心术语中英对照表", body);
+    openModal("操作风险词汇表", body);
   }
 
   function navigate(target) {

@@ -122,7 +122,6 @@
             <span class="brand-mark">IE</span>
             <span>
               <span class="brand-title">国际经济学</span>
-              <span class="brand-sub">Krugman · Obstfeld · Melitz · 全 22 章互动精解</span>
             </span>
           </button>
         </div>
@@ -175,13 +174,13 @@
       <div class="overview-wrap">
         <div class="overview-hero">
           <div class="hero-kicker">Krugman · Obstfeld · Melitz · International Economics (12th Edition)</div>
-          <h1>国际经济学——学习路线</h1>
+          <h1>国际经济学</h1>
           <p class="hero-desc"><strong>学科定位与两大支柱：</strong>《国际经济学：理论与政策》系统整合了跨越国境的两大经济运行机制。前半部（<strong>Ch. 1–12，国际贸易</strong>）属于微观一般均衡视角，解答“各国为何贸易、出口什么、谁受益谁受损、以及政府为何干预关税与产业政策”；后半部（<strong>Ch. 13–22，汇率与开放宏观经济学</strong>）属于开放宏观与国际金融视角，把国民所得核算、货币供给、利率、预期与物价放进全球资本市场，剖析汇率如何短期超调与长期回归购买力平价、央行如何在固定与浮动汇率间取舍，以及金融危机和主权债务危机如何跨国传导。</p>
           <p class="hero-desc"><strong>开放宏观经济学与四大篇幅脉络：</strong>在开放宏观经济框架下，一国不再是封闭系统：<strong>经常账户失衡</strong>等于储蓄与投资的缺口（\\(CA = S_p + (T-G) - I\\)），财政赤字与贸易赤字通过“双赤字”相互牵动；<strong>短期内</strong>由于价格粘性，货币与财政政策经由 \\(DD\\text{–}AA\\) 曲线同时改变产出与汇率；<strong>长期内</strong>价格弹性恢复，购买力平价（PPP）与费雪效应主导名义汇率走势；而在制度层面上，<strong>不可能三角（三元悖论）</strong>决定了固定汇率、资本自由流动与货币政策自主性不可兼得。全书四篇环环相扣：<strong>第一篇（Ch. 1–8）</strong>国际贸易理论 → <strong>第二篇（Ch. 9–12）</strong>国际贸易政策 → <strong>第三篇（Ch. 13–18）</strong>汇率与开放宏观经济学 → <strong>第四篇（Ch. 19–22）</strong>国际宏观经济政策与历史危机。</p>
         </div>
 
         <section class="overview-section">
-          <h2>详细学习路径</h2>
+          <h2>详细学习路线</h2>
           <div class="roadmap-tracks">
             <div class="track-card" style="border-top-color:#4F46E5">
               <h3>路径一：零基础全景系统通关（推荐首轮）</h3>
