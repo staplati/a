@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FRM II 信用风险</title>
+  <link rel="stylesheet" href="assets/katex/katex.min.css">
+  <link rel="stylesheet" href="assets/styles.css">
+  <script defer src="assets/katex/katex.min.js"></script>
+  <script defer src="assets/katex/auto-render.min.js"></script>
+  <script defer src="data/figures.js"></script>
+  <script defer src="data/part1.js"></script>
+  <script defer src="data/part2.js"></script>
+  <script defer src="data/part3.js"></script>
+  <script defer src="data/part4.js"></script>
+  <script defer src="data/mq_part1.js"></script>
+  <script defer src="data/mq_part2.js"></script>
+  <script defer src="data/mq_part3.js"></script>
+  <script defer src="data/mq_part4.js"></script>
+  <script defer src="data/questions_part1.js"></script>
+  <script defer src="data/questions_part2.js"></script>
+  <script defer src="data/questions_part3.js"></script>
+  <script defer src="data/questions_part4.js"></script>
+  <script defer src="assets/simulators/sim_part1.js"></script>
+  <script defer src="assets/simulators/sim_part2.js"></script>
+  <script defer src="assets/simulators/sim_part3.js"></script>
+  <script defer src="assets/simulators/sim_part4.js"></script>
+  <script defer src="assets/app.js"></script>
+  <script defer src="assets/ai_assistant.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-btn" id="sidebarToggle" title="展开/收起目录" aria-label="切换目录">&#9776;</button>
+        <div class="brand" id="brandHome" role="button" tabindex="0">
+          <span class="brand-badge">FRM II</span>
+          <span class="brand-title">信用风险</span>
+          <span class="brand-sub">R19 - R41 · FRM Part II Book 2</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="pill-btn" id="roadmapBtn" type="button">学习路线图</button>
+        <button class="pill-btn" id="formulasBtn" type="button">全书公式</button>
+        <button class="pill-btn" id="glossaryBtn" type="button">术语对照</button>
+        <button class="pill-btn ai-topbar-btn" id="aiDrawerBtn" type="button">AI 助手</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar collapsed" id="sidebar">
+        <nav class="sidebar-nav" id="sidebarNav"></nav>
+      </aside>
+
+      <main class="main-content" id="mainContent"></main>
+    </div>
+  </div>
+  <div id="modalRoot"></div>
+  <div id="aiDrawerRoot"></div>
+</body>
+</html>

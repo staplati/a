@@ -2,7 +2,7 @@
   "use strict";
 
   var OPENROUTER_ENDPOINT = "https:" + "//openrouter.ai/api/v1/chat/completions";
-  var MODEL_NAME = "mistralai/mistral-5-flash";
+  var MODEL_NAME = "google/gemini-helium";
   var TEMPERATURE = 1;
   var VISION_ENABLED = true;
 
