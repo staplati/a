@@ -181,27 +181,23 @@
         </div>
 
         <section class="overview-section">
-          <h2>四条详细学习路径（按学习目标与基础选择）</h2>
+          <h2>详细学习路径</h2>
           <div class="roadmap-tracks">
             <div class="track-card" style="border-top-color:#4F46E5">
               <h3>路径一：零基础全景系统通关（推荐首轮）</h3>
               <p>按照教材原生逻辑分四阶段循序推进：<strong>阶段 1</strong>（Ch. 1–8）打通比较优势、要素禀赋与规模经济贸易理论 → <strong>阶段 2</strong>（Ch. 9–12）理解关税配额、WTO 与贸易政策博弈 → <strong>阶段 3</strong>（Ch. 13–18）掌握国际收支、利率平价、PPP、\\(DD\\text{–}AA\\) 与固定汇率干预 → <strong>阶段 4</strong>（Ch. 19–22）贯通金本位/布雷顿森林体系、金融全球化、欧元区与新兴市场危机。建议每章依次完成“因果链 → 模拟器 → 小节精讲 → 5 题测验”。</p>
-              <button class="track-jump-btn" data-ch="1">从第 1 章开始 →</button>
             </div>
             <div class="track-card" style="border-top-color:#0D9488">
               <h3>路径二：国际贸易理论与关税政策专题</h3>
               <p>聚焦微观一般均衡与现实贸易争端：先掌握引力模型（Ch. 2），再横向对比三大经典模型——<strong>李嘉图模型</strong>（Ch. 3，相对劳动生产率）、<strong>特定要素模型</strong>（Ch. 4，短期要素不动与收入重分配）与<strong>赫克歇尔-俄林模型</strong>（Ch. 5，长期禀赋差异、斯托尔珀-萨缪尔森与雷布津斯基定理），延伸至标准贸易模型（Ch. 6）、外部规模经济（Ch. 7）及异质企业（Ch. 8），最后用局部均衡福利分析吃透关税、配额、VER、幼稚产业与战略性贸易政策（Ch. 9–12）。</p>
-              <button class="track-jump-btn" data-ch="2">直奔第 2 章贸易专题 →</button>
             </div>
             <div class="track-card" style="border-top-color:#D97706">
               <h3>路径三：汇率决定与开放宏观经济专题</h3>
               <p>针对宏观金融、银行外汇与国际金融核心考点：先建立国民所得恒等式与国际收支复式记账直觉（Ch. 13），接着打通“<strong>资产定价视角</strong>”——未抛补利率平价 UIP（Ch. 14）与 Dornbusch 汇率超调（Ch. 15），再连接“<strong>长期锚点</strong>”——PPP 与费雪效应（Ch. 16）；随后重点攻克短期 \\(DD\\text{–}AA\\) 模型中暂时性 vs. 永久性货币/财政政策对比（Ch. 17），以及固定汇率、冲销干预与投机性攻击机制（Ch. 18），最后衔接三元悖论、最优货币区与“原罪”危机（Ch. 19–22）。</p>
-              <button class="track-jump-btn" data-ch="13">直奔第 13 章开放宏观 →</button>
             </div>
             <div class="track-card" style="border-top-color:#9333EA">
               <h3>路径四：高频核心模型与公式速通复习</h3>
-              <p>适合考前冲刺与框架回溯：先打开顶部「📐 公式总表」集中过一遍全书 87 条展示公式，并点击公式右上角紫色星标图标调用 <strong>AI 精讲公式与数字算例</strong>；重点串联 10 大必考模型（引力模型、RS–RD、H-O 四定理、CC–PP、关税无谓损失与最优关税、\\(CA = S - I\\)、UIP、汇率超调、\\(DD\\text{–}AA\\) 与 \\(GG\\text{–}LL\\)），最后逐章重做 5 道自测选择题查漏补缺。</p>
-              <button class="track-jump-btn" data-open-formulas="1">打开全书公式总表 →</button>
+              <p>适合考前冲刺与框架回溯：先打开顶部「📐 公式总表」集中过一遍全书 87 条展示公式，并点击公式右上角星标图标调用 <strong>AI 精讲公式与数字算例</strong>；重点串联 10 大必考模型（引力模型、RS–RD、H-O 四定理、CC–PP、关税无谓损失与最优关税、\\(CA = S - I\\)、UIP、汇率超调、\\(DD\\text{–}AA\\) 与 \\(GG\\text{–}LL\\)），最后逐章重做 5 道自测选择题查漏补缺。</p>
             </div>
           </div>
         </section>
@@ -289,7 +285,7 @@
 
     const figGalleryHtml = allChFigs.length
       ? `<section class="section-block">
-          <h2 class="block-heading">🖼️ 本章原书图示精选 <span class="sub-hint">截取自原书 PDF，点击可放大对照（共 ${allChFigs.length} 幅）</span></h2>
+          <h2 class="block-heading">🖼️ 本章原书图示精选</h2>
           <div class="fig-gallery-grid">
             ${allChFigs
               .map(
@@ -411,14 +407,14 @@
         </div>
 
         <section class="section-block">
-          <h2 class="block-heading">🔗 核心因果传导链 <span class="sub-hint">从经济前提、机制推导到全球均衡</span></h2>
+          <h2 class="block-heading">🔗 核心因果传导链</h2>
           <div class="causal-chain">${causalHtml}</div>
         </section>
 
         ${
           sim
             ? `<section class="section-block">
-                <h2 class="block-heading">🎛️ 互动式视觉模拟实验室 <span class="sub-hint">拖动参数滑杆，实时观察贸易与汇率均衡变化</span></h2>
+                <h2 class="block-heading">🎛️ 互动式视觉模拟实验室</h2>
                 <div class="sim-panel">
                   <div class="sim-header">
                     <div>
@@ -435,7 +431,6 @@
         <section class="section-block">
           <h2 class="block-heading">
             <span>📖 章节系统精讲</span>
-            <span class="sub-hint">全部小节已展开，点击紫色星标可调用 AI 精讲</span>
           </h2>
           <div id="sections-list">${sectionsHtml}</div>
         </section>
@@ -445,7 +440,7 @@
         ${
           eqHtml
             ? `<section class="section-block">
-                <h2 class="block-heading">📐 核心公式与直觉解读 <span class="sub-hint">对照原书符号体系</span></h2>
+                <h2 class="block-heading">📐 核心公式与直觉解读</h2>
                 <div class="eq-grid">${eqHtml}</div>
               </section>`
             : ""
@@ -461,13 +456,13 @@
         }
 
         <section class="section-block">
-          <h2 class="block-heading">🃏 核心名词记忆卡 <span class="sub-hint">点击卡片翻面查看通俗定义</span></h2>
+          <h2 class="block-heading">🃏 核心名词记忆卡</h2>
           <div class="terms-grid">${termsHtml}</div>
         </section>
 
         <section class="section-block">
           <h2 class="block-heading">
-            <span>✅ 章节自我检测（5 道选择题）</span>
+            <span>✅ 章节自我检测</span>
             <span class="heading-actions">
               ${answeredCount > 0 ? `<span class="quiz-score-badge">已答 ${answeredCount}/${quizList.length} · 答对 ${correctCount} 题</span>` : ""}
               ${answeredCount > 0 ? `<button class="pill-btn" id="btn-reset-quiz" type="button">↻ 重置测验</button>` : ""}
@@ -573,11 +568,10 @@
         <div class="modal-backdrop" id="modal-backdrop">
           <div class="modal-box" style="max-width:880px">
             <div class="modal-head">
-              <h2>📖 国际经济双语词汇表（共 ${rows.length} 条）</h2>
+              <h2>📖 国际经济学词汇表（共 ${rows.length} 条）</h2>
               <button class="modal-close" id="btn-close-modal">关闭 (Esc)</button>
             </div>
             <div class="modal-body">
-              <input class="search-input" id="glossary-input" type="text" placeholder="筛选中文或英文术语…" value="${escHtml(glossaryQuery)}" />
               <div class="sim-presets">${partBtns}</div>
               <div style="display:grid;gap:8px">
                 ${rows

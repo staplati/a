@@ -210,7 +210,7 @@
     return `
       <div class="overview-wrap">
         <section class="overview-hero">
-          <div class="hero-kicker">CHARLES I. JONES · MACROECONOMICS (6th Edition)</div>
+          <div class="hero-kicker">Charles I. Jones · Macroeconomics (6th Edition)</div>
           <h1>宏观经济学——学习路线图</h1>
           <p class="hero-desc">
             宏观经济学研究的是整个国民经济的运行规律与长期命运：为什么有些国家在短短几十年内实现了十倍以上的财富跃升，而另一些国家却长期陷入停滞？为什么在短期内经济会突然跌入衰退、失业率飙升，又该如何理解通货膨胀、汇率剧变与央行加息降息的连锁传导？它把亿万家庭、企业与政府的互动压缩为一套清晰可推演的“总量语言”，帮助我们在纷繁的财经数据与新闻噪声背后，看清真正的因果机制。
@@ -221,7 +221,7 @@
         </section>
 
         <section class="overview-section">
-          <h2>详细学习路径规划</h2>
+          <h2>详细学习路径</h2>
           <p class="overview-section-sub">点击左上角「☰ 目录」可随时跳转任意章节；也可依据你的基础与目标，按以下四条结构化学习路径循序推进。</p>
           <div class="roadmap-tracks">
             <div class="track-card t1">
@@ -234,10 +234,6 @@
                 <li><strong>阶段三｜短期周期与央行（Ch. 9–15）</strong>：建立短期 IS–MP–菲利普斯曲线–AS/AD 统一模型，理解经济冲击、通胀预期、2008 年大衰退、零利率下限与现代 DSGE。</li>
                 <li><strong>阶段四｜微观基础与全球体系（Ch. 16–21）</strong>：用欧拉方程与资本使用成本夯实消费投资理论，打通政府债务、李嘉图等价、经常账户与汇率利率平价。</li>
               </ol>
-              <div class="track-actions">
-                <button class="track-jump-btn" type="button" data-ch="1">从第 1 章出发 →</button>
-                <button class="track-jump-btn secondary" type="button" data-ch="2">Ch. 2 GDP 衡量</button>
-              </div>
             </div>
 
             <div class="track-card t2">
@@ -250,11 +246,6 @@
                 <li><strong>思想与创新引擎（Ch. 6）</strong>：理解罗默模型中“思想的非竞争性”为何能突破边际报酬递减，产生规模递增与持续人均增长。</li>
                 <li><strong>要素与名义锚（Ch. 7–8）</strong>：分析劳动力供给、摩擦/结构性失业，以及货币增速如何通过费雪效应锚定长期通胀率。</li>
               </ol>
-              <div class="track-actions">
-                <button class="track-jump-btn" type="button" data-ch="3">从第 3 章出发 →</button>
-                <button class="track-jump-btn secondary" type="button" data-ch="5">Ch. 5 索洛模型</button>
-                <button class="track-jump-btn secondary" type="button" data-ch="6">Ch. 6 罗默模型</button>
-              </div>
             </div>
 
             <div class="track-card t3">
@@ -267,12 +258,6 @@
                 <li><strong>危机与非常规工具（Ch. 14）</strong>：复盘 2008 年全球金融危机与新冠冲击，理解金融摩擦、零利率下限（ZLB）与量化宽松（QE）的边界。</li>
                 <li><strong>现代宏观前沿（Ch. 15）</strong>：了解动态随机一般均衡（DSGE）模型如何将理性预期、粘性价格与政策承诺纳入统一框架。</li>
               </ol>
-              <div class="track-actions">
-                <button class="track-jump-btn" type="button" data-ch="9">从第 9 章出发 →</button>
-                <button class="track-jump-btn secondary" type="button" data-ch="11">Ch. 11 IS 曲线</button>
-                <button class="track-jump-btn secondary" type="button" data-ch="13">Ch. 13 AS/AD</button>
-                <button class="track-jump-btn secondary" type="button" data-ch="14">Ch. 14 金融危机</button>
-              </div>
             </div>
 
             <div class="track-card t4">
@@ -285,11 +270,6 @@
                 <li><strong>贸易、汇率与不可能三角（Ch. 19–20）</strong>：串联储蓄–投资缺口与贸易差额、购买力平价（PPP）、非抛补利率平价（UIP）及货币政策三元悖论。</li>
                 <li><strong>融会贯通与前沿展望（Ch. 21）</strong>：整合全书 20 章模型视角，反思当代宏观面临的气候、老龄化、低利率与全球化新挑战。</li>
               </ol>
-              <div class="track-actions">
-                <button class="track-jump-btn" type="button" data-ch="16">从第 16 章出发 →</button>
-                <button class="track-jump-btn secondary" type="button" data-ch="18">Ch. 18 政府债务</button>
-                <button class="track-jump-btn secondary" type="button" data-ch="20">Ch. 20 汇率与国际金融</button>
-              </div>
             </div>
           </div>
         </section>
@@ -374,7 +354,7 @@
 
     const figGalleryHtml = allChFigs.length
       ? `<section class="section-block">
-          <h2 class="block-heading">🖼️ 本章原书图示精选 <span class="sub-hint">截取自原书 PDF，点击可放大对照（共 ${allChFigs.length} 幅）</span></h2>
+          <h2 class="block-heading">🖼️ 本章原书图示精选</h2>
           <div class="fig-gallery-grid">
             ${allChFigs
               .map(
@@ -453,7 +433,7 @@
           .join("");
         return `
           <div class="quiz-card" data-quiz-card="${qIdx}" data-qid="${qid}">
-            <div class="quiz-source-tag"><span>第 ${ch.id} 章自测 · 第 ${qIdx + 1} 题</span></div>
+            <div class="quiz-source-tag"><span>第 ${ch.id} 章 · 第 ${qIdx + 1} 题</span></div>
             <div class="quiz-q">Q${qIdx + 1}. ${escHtml(q.q)}</div>
             <div class="quiz-opts">${opts}</div>
             ${answered ? `<div class="quiz-exp"><strong>${picked === q.answer ? "答对了！" : "解析："}</strong>${escHtml(q.explanation)}</div>` : ""}
@@ -485,14 +465,14 @@
         </div>
 
         <section class="section-block">
-          <h2 class="block-heading">🔗 核心因果传导链 <span class="sub-hint">从起因到宏观结果的逻辑脉络</span></h2>
+          <h2 class="block-heading">🔗 核心因果传导链</h2>
           <div class="causal-chain">${causalHtml}</div>
         </section>
 
         ${
           sim
             ? `<section class="section-block">
-                <h2 class="block-heading">🎛️ 互动式视觉模拟实验室 <span class="sub-hint">拖动参数滑块，观察经济变量如何联动</span></h2>
+                <h2 class="block-heading">🎛️ 互动式视觉模拟实验室</h2>
                 <div class="sim-panel">
                   <div class="sim-header">
                     <div>
@@ -509,7 +489,6 @@
         <section class="section-block">
           <h2 class="block-heading">
             📖 章节系统精讲
-            <span class="sub-hint">全小节展开精读 · 点击紫色星标可调用 AI 精讲</span>
           </h2>
           <div id="sections-list">${sectionsHtml}</div>
         </section>
@@ -519,7 +498,7 @@
         ${
           eqHtml
             ? `<section class="section-block">
-                <h2 class="block-heading">📐 核心公式与直觉解读 <span class="sub-hint">对照原书符号体系 · 点击右上角星标可让 AI 拆解推导</span></h2>
+                <h2 class="block-heading">📐 核心公式与直觉解读</h2>
                 <div class="eq-grid">${eqHtml}</div>
               </section>`
             : ""
@@ -535,12 +514,12 @@
         }
 
         <section class="section-block">
-          <h2 class="block-heading">🃏 核心名词记忆卡 <span class="sub-hint">点击卡片翻面查看白话定义</span></h2>
+          <h2 class="block-heading">🃏 核心名词记忆卡</h2>
           <div class="terms-grid">${termsHtml}</div>
         </section>
 
         <section class="section-block">
-          <h2 class="block-heading">✅ 章节自我检测 <span class="sub-hint">点击每题右上角星标可查看 AI 完整解析</span></h2>
+          <h2 class="block-heading">✅ 章节自我检测</h2>
           <div>${quizHtml}</div>
         </section>
 
@@ -639,11 +618,10 @@
         <div class="modal-backdrop" id="modal-backdrop">
           <div class="modal-box" style="max-width:880px">
             <div class="modal-head">
-              <h2>📖 宏观经济中英词汇表（共 ${rows.length} 条）</h2>
+              <h2>📖 宏观经济学词汇表（共 ${rows.length} 条）</h2>
               <button class="modal-close" id="btn-close-modal">关闭 (Esc)</button>
             </div>
             <div class="modal-body">
-              <input class="search-input" id="glossary-input" type="text" placeholder="筛选中文或英文术语…" value="${escHtml(glossaryQuery)}" />
               <div class="sim-presets">${partBtns}</div>
               <div style="display:grid;gap:8px">
                 ${rows
